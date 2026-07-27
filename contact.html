@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Qumshtorja Vita</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" style="flex-shrink:0"><rect width="32" height="32" rx="6" fill="#2d8a4e"/><text x="16" y="22" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold" font-family="Arial">V</text></svg>
+        <span class="logo-text">Qumshtorja <strong>Vita</strong></span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="nutrition.html">Nutrition</a></li>
+        <li><a href="game.html" class="nav-cta">🎮 Play Game</a></li>
+        <li><a href="leaderboard.html">Leaderboard</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-hero page-hero-contact">
+    <div class="page-hero-content">
+      <h1>Contact Us</h1>
+      <p>We'd love to hear from you — questions, feedback, or just saying hello!</p>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="contact-grid fade-in">
+        <!-- Contact Form -->
+        <div class="contact-form-wrapper">
+          <h2>Send a Message</h2>
+          <form class="contact-form" id="contactForm">
+            <div class="form-group">
+              <label for="contactName">Your Name *</label>
+              <input type="text" id="contactName" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email Address *</label>
+              <input type="email" id="contactEmail" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+              <label for="contactSubject">Subject</label>
+              <input type="text" id="contactSubject" placeholder="What is this about?">
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Your Message *</label>
+              <textarea id="contactMessage" rows="5" placeholder="Write your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">📨 Send Message</button>
+          </form>
+          <div class="form-success hidden" id="formSuccess">
+            <span class="success-icon">✅</span>
+            <h3>Message Sent!</h3>
+            <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
+          </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info-wrapper">
+          <h2>Get in Touch</h2>
+          <div class="contact-info-cards">
+            <div class="contact-info-card">
+              <div class="contact-icon">📞</div>
+              <div>
+                <h4>Phone</h4>
+                <p>+383 44 123 456</p>
+                <p>+383 38 789 012</p>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-icon">📧</div>
+              <div>
+                <h4>Email</h4>
+                <p>info@qumshtorjavita.com</p>
+                <p>sales@qumshtorjavita.com</p>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-icon">📍</div>
+              <div>
+                <h4>Address</h4>
+                <p>Rruga e Qumështit 123</p>
+                <p>Prishtina, Kosovo 10000</p>
+              </div>
+            </div>
+            <div class="contact-info-card">
+              <div class="contact-icon">🕐</div>
+              <div>
+                <h4>Business Hours</h4>
+                <p>Mon - Fri: 8:00 - 18:00</p>
+                <p>Sat: 8:00 - 14:00</p>
+                <p>Sun: Closed</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map Placeholder -->
+          <div class="map-placeholder">
+            <div class="map-placeholder-content">
+              <span class="map-icon">📍</span>
+              <p>Rruga e Qumështit 123, Prishtina, Kosovo</p>
+              <a href="https://maps.google.com/?q=Prishtina+Kosovo" target="_blank" class="btn btn-outline btn-sm">Open in Google Maps</a>
+            </div>
+          </div>
+
+          <!-- Social -->
+          <div class="contact-social">
+            <h4>Follow Us</h4>
+            <div class="contact-social-links">
+              <a href="#" class="social-link" aria-label="Facebook">📘 Facebook</a>
+              <a href="#" class="social-link" aria-label="Instagram">📷 Instagram</a>
+              <a href="#" class="social-link" aria-label="Twitter">🐦 Twitter</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo">🥛 Qumshtorja <strong>Vita</strong></span>
+          <p>Pure quality dairy products from the heart of Kosovo.</p>
+          <div class="footer-social"><a href="#" aria-label="Facebook">📘</a><a href="#" aria-label="Instagram">📷</a><a href="#" aria-label="Twitter">🐦</a></div>
+        </div>
+        <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="products.html">Products</a></li><li><a href="nutrition.html">Nutrition</a></li></ul></div>
+        <div class="footer-links"><h4>More</h4><ul><li><a href="game.html">Play Game</a></li><li><a href="leaderboard.html">Leaderboard</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-contact"><h4>Contact</h4><p>📞 +383 44 123 456</p><p>📧 info@qumshtorjavita.com</p><p>📍 Rruga e Qumështit, Prishtina, Kosovo</p></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Qumshtorja Vita. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

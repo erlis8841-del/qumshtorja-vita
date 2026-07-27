@@ -1,0 +1,274 @@
+/* ============================================================
+   Qumshtorja Vita — Game Styles
+   ============================================================ */
+
+.game-page {
+  background: var(--gray-900);
+  min-height: 100vh;
+  padding-top: 64px;
+}
+
+.game-container {
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0.5rem;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* --- Game Screens --- */
+.game-screen {
+  width: 100%;
+}
+.game-screen.hidden { display: none; }
+
+/* --- Menu --- */
+.game-menu {
+  text-align: center;
+  color: var(--white);
+  padding: 2rem;
+}
+.game-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+  color: var(--white);
+}
+.game-subtitle {
+  color: var(--gray-400);
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Level Preview */
+.game-levels-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 2rem;
+}
+.level-dot {
+  width: 48px;
+  height: 48px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  border: 2px solid rgba(255,255,255,0.2);
+  transition: all 0.3s ease;
+}
+.level-dot.active { background: var(--green); border-color: var(--green-light); box-shadow: 0 0 15px rgba(45,138,78,0.5); }
+.level-connector {
+  width: 30px;
+  height: 2px;
+  background: rgba(255,255,255,0.2);
+}
+
+.game-menu-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.game-menu-stats {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.menu-stat { text-align: center; }
+.menu-stat-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.2rem;
+}
+.menu-stat-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--green-light);
+}
+
+/* --- How to Play --- */
+.howto-content {
+  text-align: left;
+  max-width: 500px;
+  margin: 1.5rem auto 2rem;
+}
+.howto-step {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  color: var(--gray-300);
+}
+.howto-num {
+  width: 32px; height: 32px;
+  background: var(--green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  color: var(--white);
+}
+.howto-step strong { display: block; color: var(--white); margin-bottom: 0.15rem; }
+
+/* --- Game HUD --- */
+.game-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  background: rgba(0,0,0,0.6);
+  border-radius: var(--radius) var(--radius) 0 0;
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.hud-left, .hud-center, .hud-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.hud-level { color: var(--green-light); }
+.hud-score { color: #ffd700; }
+.hud-combo { color: #ff6b35; animation: pulse 0.5s ease infinite alternate; }
+.hud-timer { color: var(--white); }
+.hud-accuracy { color: var(--green-light); }
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+/* --- Canvas --- */
+#gameCanvas {
+  display: block;
+  width: 100%;
+  border-radius: 0 0 var(--radius) var(--radius);
+  touch-action: none;
+}
+
+/* --- Game Controls --- */
+.game-controls {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
+/* --- Overlays --- */
+.game-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.game-overlay.hidden { display: none; }
+.overlay-content {
+  background: var(--gray-800);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  text-align: center;
+  max-width: 450px;
+  width: 90%;
+  color: var(--white);
+  animation: overlayIn 0.3s ease;
+}
+@keyframes overlayIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.overlay-content h2 { margin-bottom: 0.5rem; }
+.overlay-content p { color: var(--gray-400); margin-bottom: 1.5rem; }
+.overlay-content .btn { margin: 0.3rem; }
+
+/* Level Complete */
+.level-complete-content { max-width: 500px; }
+.level-stars { font-size: 2.5rem; margin: 0.75rem 0; }
+.level-stats {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin: 1.25rem 0;
+  flex-wrap: wrap;
+}
+.level-stat {
+  background: rgba(255,255,255,0.08);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius);
+}
+.level-stat span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+.level-stat strong {
+  display: block;
+  font-size: 1.3rem;
+  color: var(--green-light);
+}
+
+/* Victory */
+.victory-content { max-width: 520px; position: relative; overflow: hidden; }
+.victory-subtitle { font-size: 1.15rem; margin-bottom: 1rem; }
+.victory-subtitle strong { color: var(--green-light); }
+.final-stats { margin-bottom: 1.5rem; }
+.victory-name-input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.victory-name-input label { font-size: 0.9rem; color: var(--gray-300); }
+.victory-name-input input {
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--gray-600);
+  background: var(--gray-700);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 1rem;
+  text-align: center;
+  outline: none;
+  width: 220px;
+}
+.victory-name-input input:focus { border-color: var(--green); }
+
+/* --- Responsive Game --- */
+@media (max-width: 768px) {
+  .game-title { font-size: 2rem; }
+  .game-menu { padding: 1rem; }
+  .game-hud { font-size: 0.75rem; padding: 0.4rem 0.6rem; }
+  .hud-left, .hud-center, .hud-right { gap: 0.4rem; }
+  .overlay-content { padding: 1.5rem; }
+}
+@media (max-width: 480px) {
+  .game-title { font-size: 1.5rem; }
+  .game-menu-stats { gap: 1rem; }
+  .menu-stat-value { font-size: 1.2rem; }
+  .game-hud { flex-wrap: wrap; gap: 0.3rem; justify-content: center; }
+}

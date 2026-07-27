@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — Qumshtorja Vita</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" style="flex-shrink:0"><rect width="32" height="32" rx="6" fill="#2d8a4e"/><text x="16" y="22" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold" font-family="Arial">V</text></svg>
+        <span class="logo-text">Qumshtorja <strong>Vita</strong></span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html" class="active">Products</a></li>
+        <li><a href="nutrition.html">Nutrition</a></li>
+        <li><a href="game.html" class="nav-cta">🎮 Play Game</a></li>
+        <li><a href="leaderboard.html">Leaderboard</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-hero page-hero-products">
+    <div class="page-hero-content">
+      <h1>Our Products</h1>
+      <p>Fresh, pure, and delicious dairy — made with tradition and care.</p>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="products-filter fade-in">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="milk">Milk</button>
+        <button class="filter-btn" data-filter="cultured">Cultured</button>
+        <button class="filter-btn" data-filter="cheese">Cheese</button>
+        <button class="filter-btn" data-filter="butter">Butter & Cream</button>
+      </div>
+      <div class="products-page-grid" id="productsPageGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-green" style="text-align:center">
+    <div class="container">
+      <h2 class="text-white mb-1">Want to see our quality in action?</h2>
+      <p class="text-white-80 mb-2">Play the Vita Quality Control Challenge and experience our standards firsthand!</p>
+      <a href="game.html" class="btn btn-white btn-lg">🎮 Play Now</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo">🥛 Qumshtorja <strong>Vita</strong></span>
+          <p>Pure quality dairy products from the heart of Kosovo.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>More</h4>
+          <ul>
+            <li><a href="game.html">Play Game</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>📞 +383 44 123 456</p>
+          <p>📧 info@qumshtorjavita.com</p>
+          <p>📍 Rruga e Qumështit, Prishtina, Kosovo</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Qumshtorja Vita. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

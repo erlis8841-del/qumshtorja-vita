@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard — Qumshtorja Vita</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" style="flex-shrink:0"><rect width="32" height="32" rx="6" fill="#2d8a4e"/><text x="16" y="22" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold" font-family="Arial">V</text></svg>
+        <span class="logo-text">Qumshtorja <strong>Vita</strong></span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="nutrition.html">Nutrition</a></li>
+        <li><a href="game.html" class="nav-cta">🎮 Play Game</a></li>
+        <li><a href="leaderboard.html" class="active">Leaderboard</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-hero page-hero-leaderboard">
+    <div class="page-hero-content">
+      <h1>🏆 Leaderboard</h1>
+      <p>Top quality inspectors — can you make the list?</p>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <div class="leaderboard-actions fade-in">
+        <button class="btn btn-primary" id="refreshLeaderboard">🔄 Refresh</button>
+        <button class="btn btn-outline" id="clearLeaderboard">🗑 Clear</button>
+      </div>
+
+      <div class="leaderboard-table-container fade-in">
+        <table class="leaderboard-table" id="leaderboardTable">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Player</th>
+              <th>Score</th>
+              <th>Accuracy</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+        <div class="leaderboard-empty hidden" id="leaderboardEmpty">
+          <p>🎮 No scores yet! <a href="game.html">Play the game</a> to get on the leaderboard.</p>
+        </div>
+      </div>
+
+      <div class="leaderboard-stats-row fade-in" id="leaderboardStats">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-green" style="text-align:center">
+    <div class="container">
+      <h2 class="text-white mb-1">Think you can beat them?</h2>
+      <p class="text-white-80 mb-2">Test your inspection skills now!</p>
+      <a href="game.html" class="btn btn-white btn-lg">🎮 Play Now</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo">🥛 Qumshtorja <strong>Vita</strong></span>
+          <p>Pure quality dairy products from the heart of Kosovo.</p>
+          <div class="footer-social"><a href="#" aria-label="Facebook">📘</a><a href="#" aria-label="Instagram">📷</a><a href="#" aria-label="Twitter">🐦</a></div>
+        </div>
+        <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="products.html">Products</a></li><li><a href="nutrition.html">Nutrition</a></li></ul></div>
+        <div class="footer-links"><h4>More</h4><ul><li><a href="game.html">Play Game</a></li><li><a href="leaderboard.html">Leaderboard</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-contact"><h4>Contact</h4><p>📞 +383 44 123 456</p><p>📧 info@qumshtorjavita.com</p><p>📍 Rruga e Qumështit, Prishtina, Kosovo</p></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Qumshtorja Vita. All rights reserved.</p></div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/leaderboard.js"></script>
+</body>
+</html>

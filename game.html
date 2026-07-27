@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vita Quality Control Challenge — Qumshtorja Vita</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="game-page">
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" style="flex-shrink:0"><rect width="32" height="32" rx="6" fill="#2d8a4e"/><text x="16" y="22" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold" font-family="Arial">V</text></svg>
+        <span class="logo-text">Qumshtorja <strong>Vita</strong></span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="nutrition.html">Nutrition</a></li>
+        <li><a href="game.html" class="active nav-cta">🎮 Play Game</a></li>
+        <li><a href="leaderboard.html">Leaderboard</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Game Container -->
+  <main class="game-container">
+    <!-- Main Menu -->
+    <div class="game-screen" id="menuScreen">
+      <div class="game-menu">
+        <h1 class="game-title">🥛 Vita Quality<br>Control Challenge</h1>
+        <p class="game-subtitle">Can you inspect every stage of production before time runs out?</p>
+        <div class="game-levels-preview">
+          <div class="level-dot active">🐄</div>
+          <div class="level-connector"></div>
+          <div class="level-dot">🏭</div>
+          <div class="level-connector"></div>
+          <div class="level-dot">📦</div>
+          <div class="level-connector"></div>
+          <div class="level-dot">🚛</div>
+          <div class="level-connector"></div>
+          <div class="level-dot">🏁</div>
+        </div>
+        <div class="game-menu-buttons">
+          <button class="btn btn-primary btn-lg game-start-btn" id="startGameBtn">
+            ▶ Start Inspection
+          </button>
+          <button class="btn btn-outline btn-lg" id="howToPlayBtn">
+            📖 How to Play
+          </button>
+        </div>
+        <div class="game-menu-stats" id="menuStats">
+          <div class="menu-stat">
+            <span class="menu-stat-label">Best Score</span>
+            <span class="menu-stat-value" id="menuBestScore">0</span>
+          </div>
+          <div class="menu-stat">
+            <span class="menu-stat-label">Best Accuracy</span>
+            <span class="menu-stat-value" id="menuBestAccuracy">0%</span>
+          </div>
+          <div class="menu-stat">
+            <span class="menu-stat-label">Games Played</span>
+            <span class="menu-stat-value" id="menuGamesPlayed">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How to Play Screen -->
+    <div class="game-screen hidden" id="howToPlayScreen">
+      <div class="game-menu">
+        <h1>📖 How to Play</h1>
+        <div class="howto-content">
+          <div class="howto-step">
+            <span class="howto-num">1</span>
+            <div><strong>Move Around</strong><br>Use <kbd>← →</kbd> arrow keys to walk your inspector through the factory. Look for ❗ marks!</div>
+          </div>
+          <div class="howto-step">
+            <span class="howto-num">2</span>
+            <div><strong>Start Tasks</strong><br>Stand next to a glowing station and press <kbd>ENTER</kbd>. Each station has a unique mini-game!</div>
+          </div>
+          <div class="howto-step">
+            <span class="howto-num">3</span>
+            <div><strong>Complete Challenges</strong><br>Click rapidly, match items, adjust dials, sweep floors, drag objects — real quality control tasks!</div>
+          </div>
+          <div class="howto-step">
+            <span class="howto-num">4</span>
+            <div><strong>Complete All 5 Levels</strong><br>Farm → Factory → Packaging → Truck → Delivery. Become the Master Inspector!</div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg" id="backToMenuBtn">← Back to Menu</button>
+      </div>
+    </div>
+
+    <!-- Game Canvas -->
+    <div class="game-screen hidden" id="gameScreen">
+      <div class="game-hud" id="gameHUD">
+        <div class="hud-left">
+          <span class="hud-level" id="hudLevel">Level 1: Farm</span>
+        </div>
+        <div class="hud-center">
+          <span class="hud-score" id="hudScore">Score: 0</span>
+          <span class="hud-combo hidden" id="hudCombo">🔥 x2</span>
+        </div>
+        <div class="hud-right">
+          <span class="hud-timer" id="hudTimer">⏱ 60s</span>
+          <span class="hud-accuracy" id="hudAccuracy">🎯 100%</span>
+        </div>
+      </div>
+      <canvas id="gameCanvas"></canvas>
+      <div class="game-controls">
+        <span style="color:rgba(255,255,255,0.6);font-size:0.8rem">← → Move &nbsp;|&nbsp; ENTER Start Task &nbsp;|&nbsp; ESC Cancel</span>
+        <button class="btn btn-sm btn-outline" id="pauseBtn">⏸ Pause</button>
+        <button class="btn btn-sm btn-outline" id="restartBtn">🔄 Restart</button>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div class="game-overlay hidden" id="pauseOverlay">
+      <div class="overlay-content">
+        <h2>⏸ Game Paused</h2>
+        <button class="btn btn-primary btn-lg" id="resumeBtn">▶ Resume</button>
+        <button class="btn btn-outline btn-lg" id="quitToMenuBtn">🏠 Main Menu</button>
+      </div>
+    </div>
+
+    <!-- Level Complete Overlay -->
+    <div class="game-overlay hidden" id="levelCompleteOverlay">
+      <div class="overlay-content level-complete-content">
+        <h2 id="levelCompleteTitle">✅ Level Complete!</h2>
+        <div class="level-stars" id="levelStars">⭐⭐⭐</div>
+        <div class="level-stats">
+          <div class="level-stat"><span>Score</span><strong id="lcScore">0</strong></div>
+          <div class="level-stat"><span>Accuracy</span><strong id="lcAccuracy">0%</strong></div>
+          <div class="level-stat"><span>Time Bonus</span><strong id="lcBonus">0</strong></div>
+        </div>
+        <button class="btn btn-primary btn-lg" id="nextLevelBtn">▶ Next Level</button>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div class="game-overlay hidden" id="gameOverOverlay">
+      <div class="overlay-content game-over-content">
+        <h2>⏰ Time's Up!</h2>
+        <p>You ran out of time. Keep practicing!</p>
+        <div class="level-stats">
+          <div class="level-stat"><span>Score</span><strong id="goScore">0</strong></div>
+          <div class="level-stat"><span>Accuracy</span><strong id="goAccuracy">0%</strong></div>
+        </div>
+        <button class="btn btn-primary btn-lg" id="retryBtn">🔄 Try Again</button>
+        <button class="btn btn-outline btn-lg" id="goToMenuBtn">🏠 Main Menu</button>
+      </div>
+    </div>
+
+    <!-- Victory Overlay -->
+    <div class="game-overlay hidden" id="victoryOverlay">
+      <div class="overlay-content victory-content">
+        <h1>🎉 Congratulations!</h1>
+        <p class="victory-subtitle">You are a <strong>Master Quality Inspector!</strong></p>
+        <div class="confetti-container" id="confettiContainer"></div>
+        <div class="level-stats final-stats">
+          <div class="level-stat"><span>Total Score</span><strong id="victoryScore">0</strong></div>
+          <div class="level-stat"><span>Final Accuracy</span><strong id="victoryAccuracy">0%</strong></div>
+          <div class="level-stat"><span>Achievement</span><strong id="victoryAchievement">🏆</strong></div>
+        </div>
+        <div class="victory-name-input">
+          <label for="playerNameInput">Enter your name for the leaderboard:</label>
+          <input type="text" id="playerNameInput" placeholder="Your Name" maxlength="20">
+          <button class="btn btn-primary btn-lg" id="saveScoreBtn">💾 Save Score</button>
+        </div>
+        <button class="btn btn-outline btn-lg" id="playAgainBtn">🔄 Play Again</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

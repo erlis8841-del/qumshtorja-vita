@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qumshtorja Vita — Fresh Dairy, Pure Quality</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" style="flex-shrink:0"><rect width="32" height="32" rx="6" fill="#2d8a4e"/><text x="16" y="22" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold" font-family="Arial">V</text></svg>
+        <span class="logo-text">Qumshtorja <strong>Vita</strong></span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="nutrition.html">Nutrition</a></li>
+        <li><a href="game.html" class="nav-cta">🎮 Play Game</a></li>
+        <li><a href="leaderboard.html">Leaderboard</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-badge">🥛 Since 1995</span>
+      <h1 class="hero-title">
+        Pure Quality,<br><span class="hero-highlight">Fresh From Kosovo</span>
+      </h1>
+      <p class="hero-subtitle">
+        Qumshtorja Vita delivers the finest dairy products — from farm-fresh milk to
+        creamy yogurt and artisan cheese. Every drop meets our rigorous quality standards.
+      </p>
+      <div class="hero-buttons">
+        <a href="game.html" class="btn btn-primary btn-lg">
+          🎮 Play the Quality Challenge
+        </a>
+        <a href="products.html" class="btn btn-outline btn-lg">
+          Explore Products
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" data-count="28">0</span>
+          <span class="stat-label">Years of Quality</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-count="50">0</span>
+          <span class="stat-label">Products</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-count="100">0</span>
+          <span class="stat-label">K+ Happy Customers</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path fill="#ffffff" d="M0,64 C360,120 720,0 1440,64 L1440,120 L0,120 Z"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Quality Promise -->
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Our Promise</span>
+        <h2>Quality You Can Trust</h2>
+        <p>Every Vita product goes through rigorous quality control from farm to table.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card fade-in">
+          <div class="feature-icon">🐄</div>
+          <h3>Farm Fresh</h3>
+          <p>Our milk comes from carefully tended cows raised on local Kosovo farms with the highest animal welfare standards.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon">🔬</div>
+          <h3>Lab Tested</h3>
+          <p>Every batch undergoes thorough laboratory testing to ensure purity, freshness, and nutritional excellence.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon">❄️</div>
+          <h3>Cold Chain</h3>
+          <p>From production to delivery, our cold chain system preserves freshness at every step of the journey.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon">🌍</div>
+          <h3>Sustainable</h3>
+          <p>We're committed to eco-friendly farming, reduced packaging waste, and supporting our local communities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section section-green">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag section-tag-light">Our Products</span>
+        <h2 class="text-white">Vita Favorites</h2>
+        <p class="text-white-80">Discover our most-loved dairy products, made with care and tradition.</p>
+      </div>
+      <div class="products-grid" id="featuredProducts">
+        <!-- Populated by JS -->
+      </div>
+      <div class="section-cta">
+        <a href="products.html" class="btn btn-white btn-lg">View All Products →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game Promo -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="game-promo fade-in">
+        <div class="game-promo-content">
+          <span class="section-tag">🎮 Interactive</span>
+          <h2>Vita Quality Control Challenge</h2>
+          <p>Step into the shoes of a Vita Quality Inspector! Inspect every stage of production — from the farm to the delivery truck. Can you achieve 100% accuracy and earn the title of Master Inspector?</p>
+          <ul class="game-promo-features">
+            <li>✅ 5 Challenging Levels</li>
+            <li>✅ Score Tracking & Accuracy Rating</li>
+            <li>✅ Local Leaderboard</li>
+            <li>✅ Unlockable Achievements</li>
+          </ul>
+          <a href="game.html" class="btn btn-primary btn-lg">Start Playing →</a>
+        </div>
+        <div class="game-promo-visual">
+          <div class="game-preview-box">
+            <span class="game-preview-icon">🎯</span>
+            <span>Quality Inspector Ready</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Testimonials</span>
+        <h2>What People Say</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p>"Vita milk is the freshest I've ever tasted. My whole family loves it — especially the chocolate milk!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">A</div>
+            <div>
+              <strong>Arta K.</strong>
+              <span>Prishtina</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p>"Their cheese is exceptional. You can really taste the quality and care that goes into every product."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">B</div>
+            <div>
+              <strong>Besian M.</strong>
+              <span>Ferizaj</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p>"As a chef, I only use Vita products. The consistency and freshness are unmatched in Kosovo."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">D</div>
+            <div>
+              <strong>Drita H.</strong>
+              <span>Peja</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo">🥛 Qumshtorja <strong>Vita</strong></span>
+          <p>Pure quality dairy products from the heart of Kosovo. Farm-fresh, lab-tested, and delivered with care since 1995.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="nutrition.html">Nutrition</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>More</h4>
+          <ul>
+            <li><a href="game.html">Play Game</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>📞 +383 44 123 456</p>
+          <p>📧 info@qumshtorjavita.com</p>
+          <p>📍 Rruga e Qumështit, Prishtina, Kosovo</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Qumshtorja Vita. All rights reserved. Made with ❤️ in Kosovo.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
