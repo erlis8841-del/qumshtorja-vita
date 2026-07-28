@@ -14,97 +14,33 @@ document.addEventListener('DOMContentLoaded', () => {
    PRODUCT DATA
    ============================================================ */
 const PRODUCTS = [
-  {
-    id: 'milk',
-    name: 'Fresh Whole Milk',
-    image: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#e8f5e9"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)"/><rect x="45" y="25" width="110" height="155" rx="8" fill="#fff" stroke="#2d8a4e" stroke-width="2.5"/><rect x="55" y="40" width="90" height="50" rx="5" fill="#2d8a4e"/><text x="100" y="62" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold" font-family="Arial">Qumshtorja</text><text x="100" y="76" text-anchor="middle" fill="#a4f0b8" font-size="14" font-weight="bold" font-family="Arial">VITA</text><text x="100" y="110" text-anchor="middle" fill="#333" font-size="12" font-weight="bold" font-family="Arial">Fresh Whole</text><text x="100" y="128" text-anchor="middle" fill="#333" font-size="12" font-weight="bold" font-family="Arial">Milk</text><text x="100" y="150" text-anchor="middle" fill="#666" font-size="9" font-family="Arial">3.5% Fat • 1L</text><rect x="70" y="160" width="60" height="3" rx="1.5" fill="#2d8a4e"/></svg>'),
-    category: 'milk',
-    description: 'Pure, pasteurized whole milk from local Kosovo farms. Rich, creamy taste — nothing added, nothing removed.',
-    nutrition: ['Calcium 300mg', 'Protein 8g', 'Vitamin D 3mcg', 'Fat 3.5%'],
-    featured: true
-  },
-  {
-    id: 'chocolate-milk',
-    name: 'Chocolate Milk',
-    image: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5e6d3"/><stop offset="100%" stop-color="#e8d5b7"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)"/><rect x="45" y="25" width="110" height="155" rx="8" fill="#5D4037" stroke="#3E2723" stroke-width="2.5"/><rect x="55" y="40" width="90" height="50" rx="5" fill="#2d8a4e"/><text x="100" y="62" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold" font-family="Arial">Qumshtorja</text><text x="100" y="76" text-anchor="middle" fill="#a4f0b8" font-size="14" font-weight="bold" font-family="Arial">VITA</text><text x="100" y="110" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold" font-family="Arial">Chocolate</text><text x="100" y="126" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold" font-family="Arial">Milk</text><text x="100" y="150" text-anchor="middle" fill="#d7ccc8" font-size="8" font-family="Arial">Real Cocoa • 1L</text></svg>'),
-    category: 'milk',
-    description: 'Delicious chocolate milk made with real cocoa and fresh Vita milk. A favorite for kids and adults alike.',
-    nutrition: ['Calcium 280mg', 'Protein 8g', 'Iron 0.5mg', 'Vitamin D 3mcg'],
-    featured: true
-  },
-  {
-    id: 'yogurt',
-    name: 'Natural Yogurt',
-    image: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef9ef"/><stop offset="100%" stop-color="#fdf0d5"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)"/><path d="M55,35 L55,170 Q55,180 65,180 L135,180 Q145,180 145,170 L145,35 Z" fill="#fff" stroke="#2d8a4e" stroke-width="2.5"/><rect x="60" y="45" width="80" height="40" rx="5" fill="#2d8a4e"/><text x="100" y="62" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Arial">Qumshtorja</text><text x="100" y="76" text-anchor="middle" fill="#a4f0b8" font-size="13" font-weight="bold" font-family="Arial">VITA</text><text x="100" y="110" text-anchor="middle" fill="#333" font-size="11" font-weight="bold" font-family="Arial">Natural</text><text x="100" y="126" text-anchor="middle" fill="#333" font-size="11" font-weight="bold" font-family="Arial">Yogurt</text><circle cx="75" cy="150" r="8" fill="#2d8a4e" opacity="0.3"/><circle cx="100" cy="155" r="8" fill="#2d8a4e" opacity="0.3"/><circle cx="125" cy="148" r="8" fill="#2d8a4e" opacity="0.3"/><text x="100" y="170" text-anchor="middle" fill="#666" font-size="8" font-family="Arial">Probiotic • 500g</text></svg>'),
-    category: 'cultured',
-    description: 'Creamy Bulgarian-style yogurt with live active cultures. Perfect for breakfast, cooking, or a healthy snack.',
-    nutrition: ['Calcium 250mg', 'Protein 10g', 'Probiotics', 'Live Cultures'],
-    featured: true
-  },
-  {
-    id: 'greek-yogurt',
-    name: 'Greek Yogurt',
-    image: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e3f0ff"/><stop offset="100%" stop-color="#d0e8ff"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)"/><path d="M55,35 L55,170 Q55,180 65,180 L135,180 Q145,180 145,170 L145,35 Z" fill="#e8f5e9" stroke="#1e5fbb" stroke-width="2.5"/><rect x="60" y="45" width="80" height="40" rx="5" fill="#1e5fbb"/><text x="100" y="62" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Arial">Qumshtorja</text><text x="100" y="76" text-anchor="middle" fill="#b3d4ff" font-size="13" font-weight="bold" font-family="Arial">VITA</text><text x="100" y="110" text-anchor="middle" fill="#333" font-size="11" font-weight="bold" font-family="Arial">Greek</text><text x="100" y="126" text-anchor="middle" fill="#333" font-size="11" font-weight="bold" font-family="Arial">Yogurt</text><rect x="70" y="142" width="60" height="18" rx="9" fill="#1e5fbb" opacity="0.2"/><text x="100" y="155" text-anchor="middle" fill="#1e5fbb" font-size="9" font-weight="bold" font-family="Arial">2x Protein</text><text x="100" y="172" text-anchor="middle" fill="#666" font-size="8" font-family="Arial">Strained • 400g</text></svg>'),
-    category: 'cultured',
-    description: 'Thick, strained Greek yogurt with double the protein. Rich, tangy, and incredibly versatile.',
-    nutrition: ['Calcium 200mg', 'Protein 17g', 'Probiotics', 'Low Fat'],
-    featured: false
-  },
-  {
-    id: 'white-cheese',
-    name: 'White Cheese',
-    image: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff9e6"/><stop offset="100%" stop-color="#fff3cc"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)"/><rect x="40" y="40" width="120" height="120" rx="12" fill="#fafafa" stroke="#f9a825" stroke-width="2"/><rect x="50" y="48" width="100" height="35" rx="4" fill="#2d8a4e"/><text x="100" y="62" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Arial">Qumshtorja</text><text x="100" y="76" text-anchor="middle" fill="#a4f0b8" font-size="12" font-weight="bold" font-family="Arial">VITA</text><text x="100" y="110" text-anchor="middle" fill="#333" font-size="12" font-weight="bold" font-family="Arial">White</text><text x="100" y="126" text-anchor="middle" fill="#333" font-size="12" font-weight="bold" font-family="Arial">Cheese</text><circle cx="75" cy="145" r="6" fill="#ddd"/><circle cx="100" cy="148" r="6" fill="#ddd"/><circle cx="125" cy="143" r="6" fill="#ddd"/><circle cx="90" cy="158" r="5" fill="#ddd"/><circle cx="110" cy="156" r="5" fill="#ddd"/></svg>'),
-    category: 'cheese',
-    description: 'Traditional Kosovo white cheese — brined, crumbly, and full of flavor. Perfect for salads, pastries, and meze.',
-    nutrition: ['Calcium 400mg', 'Protein 14g', 'Vitamin B12', 'Zinc'],
-    featured: true
-  },
-  {
-    id: 'aged-cheese',
-    name: 'Aged Kaçkavall',
-    image: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff8e1"/><stop offset="100%" stop-color="#ffecb3"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)"/><ellipse cx="100" cy="130" rx="55" ry="40" fill="#f9a825" stroke="#e65100" stroke-width="2"/><rect x="50" y="45" width="100" height="35" rx="4" fill="#2d8a4e"/><text x="100" y="59" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Arial">Qumshtorja</text><text x="100" y="73" text-anchor="middle" fill="#a4f0b8" font-size="12" font-weight="bold" font-family="Arial">VITA</text><text x="100" y="108" text-anchor="middle" fill="#333" font-size="12" font-weight="bold" font-family="Arial">Kaçkavall</text><text x="100" y="150" text-anchor="middle" fill="#4e342e" font-size="9" font-weight="bold" font-family="Arial">Aged 6 Months</text></svg>'),
-    category: 'cheese',
-    description: 'Semi-hard aged yellow cheese with a distinctive nutty flavor. Great for sandwiches and melting.',
-    nutrition: ['Calcium 350mg', 'Protein 25g', 'Vitamin A', 'Phosphorus'],
-    featured: false
-  },
-  {
-    id: 'butter',
-    name: 'Farm Butter',
-    image: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fffbeb"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)"/><rect x="45" y="30" width="110" height="140" rx="10" fill="#fdd835" stroke="#f9a825" stroke-width="2"/><rect x="52" y="38" width="96" height="30" rx="3" fill="#2d8a4e"/><text x="100" y="52" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold" font-family="Arial">Qumshtorja</text><text x="100" y="63" text-anchor="middle" fill="#a4f0b8" font-size="11" font-weight="bold" font-family="Arial">VITA</text><text x="100" y="100" text-anchor="middle" fill="#5D4037" font-size="13" font-weight="bold" font-family="Arial">Farm</text><text x="100" y="118" text-anchor="middle" fill="#5D4037" font-size="13" font-weight="bold" font-family="Arial">Butter</text><path d="M65,140 Q100,155 135,140" fill="none" stroke="#e65100" stroke-width="1.5" stroke-dasharray="4,3"/><text x="100" y="160" text-anchor="middle" fill="#8D6E63" font-size="8" font-family="Arial">82% Fat • 250g</text></svg>'),
-    category: 'butter',
-    description: 'Pure butter churned from fresh Vita cream. Rich, golden, and perfect for baking and cooking.',
-    nutrition: ['Vitamin A 700IU', 'Vitamin D', 'Fat 82%', 'No Additives'],
-    featured: false
-  },
-  {
-    id: 'cream',
-    name: 'Fresh Cream',
-    image: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fefce8"/><stop offset="100%" stop-color="#fef9c3"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)"/><rect x="55" y="25" width="90" height="155" rx="8" fill="#fff9c4" stroke="#f9a825" stroke-width="2"/><rect x="62" y="35" width="76" height="38" rx="4" fill="#2d8a4e"/><text x="100" y="50" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold" font-family="Arial">Qumshtorja</text><text x="100" y="63" text-anchor="middle" fill="#a4f0b8" font-size="11" font-weight="bold" font-family="Arial">VITA</text><text x="100" y="105" text-anchor="middle" fill="#5D4037" font-size="12" font-weight="bold" font-family="Arial">Fresh</text><text x="100" y="122" text-anchor="middle" fill="#5D4037" font-size="12" font-weight="bold" font-family="Arial">Cream</text><path d="M70,142 Q100,152 130,142" fill="none" stroke="#f9a825" stroke-width="2"/><path d="M72,150 Q100,158 128,150" fill="none" stroke="#f9a825" stroke-width="2"/><text x="100" y="172" text-anchor="middle" fill="#8D6E63" font-size="8" font-family="Arial">35% Fat • 200ml</text></svg>'),
-    category: 'butter',
-    description: 'Velvety smooth fresh cream for cooking, desserts, and coffee. Made from the finest Vita milk.',
-    nutrition: ['Calcium 65mg', 'Fat 35%', 'Vitamin A', 'Creamy Texture'],
-    featured: false
-  },
-  {
-    id: 'fruit-yogurt',
-    name: 'Fruit Yogurt',
-    image: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fce4ec"/><stop offset="100%" stop-color="#f8bbd0"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)"/><path d="M55,35 L55,170 Q55,180 65,180 L135,180 Q145,180 145,170 L145,35 Z" fill="#fff" stroke="#e91e63" stroke-width="2.5"/><rect x="60" y="45" width="80" height="40" rx="5" fill="#2d8a4e"/><text x="100" y="62" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold" font-family="Arial">Qumshtorja</text><text x="100" y="76" text-anchor="middle" fill="#a4f0b8" font-size="13" font-weight="bold" font-family="Arial">VITA</text><text x="100" y="110" text-anchor="middle" fill="#333" font-size="10" font-weight="bold" font-family="Arial">Fruit</text><text x="100" y="124" text-anchor="middle" fill="#333" font-size="10" font-weight="bold" font-family="Arial">Yogurt</text><circle cx="75" cy="148" r="7" fill="#e91e63" opacity="0.3"/><circle cx="100" cy="155" r="7" fill="#e91e63" opacity="0.3"/><circle cx="125" cy="148" r="7" fill="#e91e63" opacity="0.3"/><text x="100" y="172" text-anchor="middle" fill="#666" font-size="8" font-family="Arial">Real Fruit • 450g</text></svg>'),
-    category: 'cultured',
-    description: 'Creamy yogurt blended with real fruit — strawberry, blueberry, and peach varieties.',
-    nutrition: ['Calcium 200mg', 'Protein 8g', 'Real Fruit', 'Vitamin C'],
-    featured: false
-  },
-  {
-    id: 'skim-milk',
-    name: 'Skim Milk',
-    image: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e3f2fd"/><stop offset="100%" stop-color="#bbdefb"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)"/><rect x="45" y="25" width="110" height="155" rx="8" fill="#fff" stroke="#1e5fbb" stroke-width="2.5"/><rect x="55" y="40" width="90" height="50" rx="5" fill="#1e5fbb"/><text x="100" y="62" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold" font-family="Arial">Qumshtorja</text><text x="100" y="76" text-anchor="middle" fill="#b3d4ff" font-size="14" font-weight="bold" font-family="Arial">VITA</text><text x="100" y="110" text-anchor="middle" fill="#333" font-size="12" font-weight="bold" font-family="Arial">Skim</text><text x="100" y="128" text-anchor="middle" fill="#333" font-size="12" font-weight="bold" font-family="Arial">Milk</text><text x="100" y="150" text-anchor="middle" fill="#666" font-size="9" font-family="Arial">&lt;0.5% Fat • 1L</text><rect x="70" y="160" width="60" height="3" rx="1.5" fill="#1e5fbb"/></svg>'),
-    category: 'milk',
-    description: 'All the nutrition of whole milk with less than 0.5% fat. Light, refreshing, and healthy.',
-    nutrition: ['Calcium 300mg', 'Protein 8g', 'Fat <0.5%', 'Vitamin D'],
-    featured: false
-  }
+  // MILK (Qumesht)
+  { id: 'qumesht-05',  name: 'Qumesht 0.5%',    image: 'images/Vita_Qumesht_.0.5_1L.png', category: 'milk',    description: 'Low-fat fresh milk — 0.5% milk fat. Light and refreshing, all the calcium with less fat.', nutrition: ['0.5% Fat','Calcium 300mg','Protein 8g','1L'], featured: true },
+  { id: 'qumesht-15',  name: 'Qumesht 1.5%',    image: 'images/Vita_Qumesht_1.5_1L.png', category: 'milk',    description: 'Semi-skimmed fresh milk — 1.5% milk fat. The perfect balance of taste and lightness.', nutrition: ['1.5% Fat','Calcium 290mg','Protein 8g','1L'], featured: false },
+  { id: 'qumesht-32',  name: 'Qumesht 3.2%',    image: 'images/Vita_Qumesht_3.2_1L.png', category: 'milk',    description: 'Whole fresh milk — 3.2% milk fat. Rich, creamy, and full of natural goodness.', nutrition: ['3.2% Fat','Calcium 280mg','Protein 8g','1L'], featured: true },
+  // YOGURT (Jogurt)
+  { id: 'jogurt-05',   name: 'Jogurt 0.5%',     image: 'images/Vita_Jogurt_0.5_1L.png',  category: 'cultured',description: 'Low-fat yogurt — smooth, creamy, and packed with live cultures.', nutrition: ['0.5% Fat','Protein 10g','Probiotics','1L'], featured: false },
+  { id: 'jogurt-15',   name: 'Jogurt 1.5%',     image: 'images/Vita_Jogurt_1.5_1L.png',  category: 'cultured',description: 'Semi-skimmed yogurt — the everyday favorite for breakfast and cooking.', nutrition: ['1.5% Fat','Protein 10g','Probiotics','1L'], featured: true },
+  { id: 'jogurt-32',   name: 'Jogurt 3.2%',     image: 'images/Vita_Jogurt_3.2_1L.png',  category: 'cultured',description: 'Full-fat yogurt — extra creamy with the richest taste and texture.', nutrition: ['3.2% Fat','Protein 9g','Probiotics','1L'], featured: false },
+  // KOS (Thick Yogurt)
+  { id: 'kos-180',     name: 'Kos 180g',        image: 'images/Vita_Kos_3.2_180gr.png',   category: 'cultured',description: 'Traditional thick yogurt — 3.2% fat. Perfect for meze, cooking, and salads.', nutrition: ['3.2% Fat','Protein 12g','Probiotics','180g'], featured: false },
+  { id: 'kos-400',     name: 'Kos 400g',        image: 'images/Vita_Kos_3.2_400gr.png',   category: 'cultured',description: 'Family-size traditional thick yogurt. Great for baking, sauces, and sharing.', nutrition: ['3.2% Fat','Protein 12g','Probiotics','400g'], featured: true },
+  { id: 'kos-800',     name: 'Kos 800g',        image: 'images/Vita_Kos_3.2_800gr.png',   category: 'cultured',description: 'Large format thick yogurt for restaurants, caterers, and big families.', nutrition: ['3.2% Fat','Protein 12g','Probiotics','800g'], featured: false },
+  // AYRAN
+  { id: 'ayran',       name: 'Ayran 1.2%',      image: 'images/Vita_Ayran_1.2_1L.png',    category: 'cultured',description: 'Traditional salty yogurt drink — refreshing, hydrating, and full of electrolytes.', nutrition: ['1.2% Fat','Protein 5g','Salt','1L'], featured: true },
+  // CHEESE
+  { id: 'cheese-250',  name: 'Djathë i Bardhë 250g',image: 'images/cheese-250.webp',category:'cheese',description: 'Traditional Kosovo white cheese — brined, crumbly, and full of flavor. 250g pack.', nutrition: ['Calcium 400mg','Protein 14g','250g','B12'], featured: true },
+  { id: 'cheese-500',  name: 'Djathë i Bardhë 500g',image: 'images/cheese-500-full.webp',category:'cheese',description: 'Family-size white cheese. Perfect for salads, pastries, byrek, and meze platters.', nutrition: ['Calcium 400mg','Protein 14g','500g','Zinc'], featured: false },
+  { id: 'cheese-800',  name: 'Djathë i Bardhë 800g',image: 'images/cheese-800.webp',category:'cheese',description: 'Large format white cheese for restaurants and catering. Same great taste.', nutrition: ['Calcium 400mg','Protein 14g','800g','B12'], featured: false },
+  // CREAM
+  { id: 'cream-cook-05',name:'Ajkë Gatimi 0.5L',image: 'images/Vita_Cooking_Cream_0.5L-1.png',category:'cream',description:'Cooking cream — silky smooth, perfect for sauces, soups, and creamy dishes.', nutrition: ['Fat 18%','Calcium','500ml','Versatile'], featured: false },
+  { id: 'cream-cook-1', name:'Ajkë Gatimi 1L',  image: 'images/Vita_Cooking_Cream_1L-1.png',  category:'cream',description:'Family-size cooking cream. Ideal for bulk cooking, catering, and holiday meals.', nutrition: ['Fat 18%','Calcium','1L','Versatile'], featured: true },
+  { id: 'cream-whip',  name:'Ajkë për Ëmbëlsira 1L',image:'images/Vita_Whipping_Cream_1L-1.png',category:'cream',description:'Whipping cream — whips to perfection for desserts, cakes, and pastries.', nutrition: ['Fat 35%','Calcium','1L','Whips Well'], featured: false },
+  // SCHMAND (Sour Cream)
+  { id: 'schmand-400', name:'Schmand 400g',     image: 'images/Vita_Schmand_18_400gr.png',  category:'cream',description:'Rich sour cream — 18% fat. Perfect for dips, toppings, and Eastern European dishes.', nutrition: ['Fat 18%','Protein 3g','400g','Creamy'], featured: false },
+  { id: 'schmand-800', name:'Schmand 800g',     image: 'images/Vita_Schmand_18_800gr.png',  category:'cream',description:'Large sour cream for family meals. Great for baking and cooking in bulk.', nutrition: ['Fat 18%','Protein 3g','800g','Creamy'], featured: false }
 ];
+
 
 /* ============================================================
    FEATURED PRODUCTS (Home page)
@@ -118,14 +54,42 @@ function renderFeaturedProducts() {
 }
 
 /* ============================================================
-   PRODUCTS PAGE
+   PRODUCTS PAGE (with pagination — 2 pages, 5 per page)
    ============================================================ */
-function renderProductsPage(filter = 'all') {
+let currentProductPage = 1;
+const PRODUCTS_PER_PAGE = 5;
+
+function renderProductsPage(filter = 'all', page = 1) {
   const container = document.getElementById('productsPageGrid');
   if (!container) return;
+  currentProductPage = page;
 
   const filtered = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
-  container.innerHTML = filtered.map(p => createProductCard(p)).join('');
+  const totalPages = Math.ceil(filtered.length / PRODUCTS_PER_PAGE);
+  const start = (page - 1) * PRODUCTS_PER_PAGE;
+  const pageItems = filtered.slice(start, start + PRODUCTS_PER_PAGE);
+
+  container.innerHTML = pageItems.map(p => createProductCard(p)).join('');
+
+  // Pagination controls — use event delegation on container
+  let paginationHTML = '';
+  if (totalPages > 1) {
+    paginationHTML = '<div class="pagination" id="paginationControls">';
+    for (let i = 1; i <= totalPages; i++) {
+      paginationHTML += `<button class="page-btn ${i === page ? 'active' : ''}" data-page="${i}">${i}</button>`;
+    }
+    paginationHTML += '</div>';
+    container.innerHTML += paginationHTML;
+
+    // Single event listener on pagination container
+    document.getElementById('paginationControls').addEventListener('click', (e) => {
+      if (e.target.classList.contains('page-btn')) {
+        const activeFilter = document.querySelector('.filter-btn.active');
+        const f = activeFilter ? activeFilter.dataset.filter : 'all';
+        renderProductsPage(f, parseInt(e.target.dataset.page));
+      }
+    });
+  }
 
   // Re-trigger fade-in animation
   document.querySelectorAll('.products-page-grid .product-card').forEach((card, i) => {
@@ -142,7 +106,7 @@ function initProductFilters() {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      renderProductsPage(btn.dataset.filter);
+      renderProductsPage(btn.dataset.filter, 1); // reset to page 1 on filter change
     });
   });
 }
@@ -151,10 +115,14 @@ function initProductFilters() {
    PRODUCT CARD HTML
    ============================================================ */
 function createProductCard(product) {
+  const isCheese = product.category === 'cheese';
+  const imgStyle = isCheese
+    ? 'width:100%;height:100%;object-fit:cover;object-position:center'
+    : 'width:100%;height:100%;object-fit:contain;padding:12px';
   return `
     <div class="product-card">
       <div class="product-image">
-        <img src="${product.image}" alt="${product.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+        <img src="${product.image}" alt="${product.name}" loading="lazy" style="${imgStyle}">
         ${product.featured ? '<span class="product-badge">★ Top Pick</span>' : ''}
       </div>
       <div class="product-info">

@@ -343,12 +343,19 @@ p { color: var(--gray-600); margin-bottom: 0.5rem; }
 }
 .product-image {
   width: 100%;
-  height: 200px;
+  aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 4rem;
   position: relative;
+  overflow: hidden;
+  background: #fff;
+}
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
 }
 .product-image.milk-bg { background: linear-gradient(135deg, #e3f0ff, #d0e8ff); }
 .product-image.yogurt-bg { background: linear-gradient(135deg, #fef9ef, #fdf0d5); }
@@ -414,6 +421,29 @@ p { color: var(--gray-600); margin-bottom: 0.5rem; }
 }
 .filter-btn:hover { border-color: var(--green); color: var(--green); }
 .filter-btn.active { background: var(--green); color: var(--white); border-color: var(--green); }
+
+/* Pagination */
+.pagination {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+.page-btn {
+  width: 40px; height: 40px;
+  border: 2px solid var(--gray-200);
+  background: var(--white);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--gray-600);
+  transition: all var(--transition);
+  font-family: inherit;
+}
+.page-btn:hover { border-color: var(--green); color: var(--green); }
+.page-btn.active { background: var(--green); color: var(--white); border-color: var(--green); }
 
 /* ============================================================
    GAME PROMO (Home)
@@ -750,6 +780,9 @@ p { color: var(--gray-600); margin-bottom: 0.5rem; }
   transition: all var(--transition);
 }
 .social-link:hover { background: var(--green); color: var(--white); }
+.social-link[data-platform="facebook"]:hover { background: #1877F2; color: #fff; }
+.social-link[data-platform="instagram"]:hover { background: #E1306C; color: #fff; }
+.social-link[data-platform="x"]:hover { background: #111; color: #fff; }
 
 /* ============================================================
    LEADERBOARD PAGE
@@ -845,8 +878,8 @@ p { color: var(--gray-600); margin-bottom: 0.5rem; }
 .footer-logo strong { color: var(--green-light); }
 .footer-brand p { color: var(--gray-400); font-size: 0.85rem; }
 .footer-social { display: flex; gap: 0.5rem; margin-top: 1rem; }
-.footer-social a { font-size: 1.3rem; transition: transform var(--transition); }
-.footer-social a:hover { transform: scale(1.2); }
+.footer-social a { transition: transform var(--transition); display: inline-flex; align-items: center; }
+.footer-social a:hover { transform: scale(1.15); }
 .footer-links h4 { font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--white); }
 .footer-links ul { display: flex; flex-direction: column; gap: 0.4rem; }
 .footer-links a { color: var(--gray-400); font-size: 0.85rem; transition: color var(--transition); }
