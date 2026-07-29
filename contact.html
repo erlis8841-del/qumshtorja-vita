@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact — Qumshtorja Vita</title>
+  <title>Contact — Qumështorja Vita</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -12,17 +12,15 @@
   <nav class="navbar" id="navbar">
     <div class="nav-container">
       <a href="index.html" class="nav-logo">
-        <img src="images/vita-logo.png" alt="Qumshtorja Vita" style="width:36px;height:36px;flex-shrink:0">
-        <span class="logo-text">Qumshtorja <strong>Vita</strong></span>
+        <img src="images/vita-logo.png" alt="Qumështorja Vita" style="width:67px;height:67px;flex-shrink:0">
+        <span class="logo-text">Qumështorja <strong>Vita</strong></span>
       </a>
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
+        <li><a href="about.html" data-i18n="nav_about">About</a></li>
         <li><a href="products.html">Products</a></li>
-        <li><a href="nutrition.html">Nutrition</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
         <li><a href="game.html" class="nav-cta">🎮 Play Game</a></li>
         <li><a href="leaderboard.html">Leaderboard</a></li>
         <li><a href="contact.html" class="active">Contact</a></li>
@@ -30,90 +28,89 @@
     </div>
   </nav>
 
-  <section class="page-hero page-hero-contact">
-    <div class="page-hero-content">
-      <h1>Contact Us</h1>
-      <p>We'd love to hear from you — questions, feedback, or just saying hello!</p>
-    </div>
+  <section class="page-hero" style="background:linear-gradient(135deg,#2d8a4e,#1a5632)">
+    <div class="page-hero-content"><h1 data-i18n="cont_title">Contact Us</h1><p>We'd love to hear from you — questions, feedback, or just saying hello!</p></div>
   </section>
 
   <section class="section section-light">
     <div class="container">
-      <div class="contact-grid fade-in">
-        <!-- Contact Form -->
-        <div class="contact-form-wrapper">
-          <h2>Send a Message</h2>
-          <form class="contact-form" id="contactForm">
-            <div class="form-group">
-              <label for="contactName">Your Name *</label>
-              <input type="text" id="contactName" placeholder="Enter your name" required>
-            </div>
-            <div class="form-group">
-              <label for="contactEmail">Email Address *</label>
-              <input type="email" id="contactEmail" placeholder="Enter your email" required>
-            </div>
-            <div class="form-group">
-              <label for="contactSubject">Subject</label>
-              <input type="text" id="contactSubject" placeholder="What is this about?">
-            </div>
-            <div class="form-group">
-              <label for="contactMessage">Your Message *</label>
-              <textarea id="contactMessage" rows="5" placeholder="Write your message here..." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary btn-lg">📨 Send Message</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:900px;margin:0 auto">
+        <div>
+          <h2 style="margin-bottom:1rem">Send a Message</h2>
+          <form id="contactForm" style="display:flex;flex-direction:column;gap:1rem" onsubmit="sendMessage(event)">
+            <input type="text" id="cfName" placeholder="Your Name *" required style="padding:12px;border:2px solid #ddd;border-radius:8px;font-size:1rem;font-family:Inter,sans-serif">
+            <input type="tel" id="cfPhone" placeholder="Phone Number *" required style="padding:12px;border:2px solid #ddd;border-radius:8px;font-size:1rem;font-family:Inter,sans-serif">
+            <input type="email" id="cfEmail" placeholder="Your Email *" required style="padding:12px;border:2px solid #ddd;border-radius:8px;font-size:1rem;font-family:Inter,sans-serif">
+            <textarea id="cfMessage" placeholder="Your Message *" rows="5" required style="padding:12px;border:2px solid #ddd;border-radius:8px;font-size:1rem;font-family:Inter,sans-serif;resize:vertical"></textarea>
+            <button type="submit" class="btn btn-primary" id="sendBtn" style="padding:12px;font-size:1rem">✉ Send Message</button>
+            <div id="formStatus" style="display:none;padding:12px;border-radius:8px;text-align:center;font-weight:600"></div>
           </form>
-          <div class="form-success hidden" id="formSuccess">
-            <span class="success-icon">✅</span>
-            <h3>Message Sent!</h3>
-            <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
-          </div>
+          <script>
+          function sendMessage(e) {
+            e.preventDefault();
+            var btn = document.getElementById('sendBtn');
+            var status = document.getElementById('formStatus');
+            var fields = document.querySelectorAll('#contactForm [required]');
+            var allFilled = true;
+            fields.forEach(function(f) { if (!f.value.trim()) { f.style.borderColor = '#f44336'; allFilled = false; } else { f.style.borderColor = '#ddd'; } });
+            if (!allFilled) { status.textContent = '⚠ Please fill all required fields'; status.style.display = 'block'; status.style.background = '#fff3cd'; status.style.color = '#856404'; return; }
+
+            btn.textContent = '⏳ Sending...';
+            btn.disabled = true;
+            btn.style.opacity = '0.7';
+
+            setTimeout(function() {
+              var msg = {
+                name: document.getElementById('cfName').value.trim(),
+                phone: document.getElementById('cfPhone').value.trim(),
+                email: document.getElementById('cfEmail').value.trim(),
+                message: document.getElementById('cfMessage').value.trim(),
+                date: new Date().toISOString()
+              };
+              var msgs = [];
+              try { msgs = JSON.parse(localStorage.getItem('vita_messages') || '[]'); } catch(e) {}
+              msgs.unshift(msg);
+              localStorage.setItem('vita_messages', JSON.stringify(msgs.slice(0, 50)));
+
+              status.textContent = '✅ Message sent! We will get back to you soon.';
+              status.style.display = 'block';
+              status.style.background = '#d4edda';
+              status.style.color = '#155724';
+              document.getElementById('contactForm').reset();
+              btn.textContent = '✉ Send Message';
+              btn.disabled = false;
+              btn.style.opacity = '1';
+            }, 800);
+          }
+          </script>
         </div>
-
-        <!-- Contact Info -->
-        <div class="contact-info-wrapper">
-          <h2>Get in Touch</h2>
-          <div class="contact-info-cards">
-            <div class="contact-info-card">
-              <div class="contact-icon">📞</div>
-              <div>
-                <h4>Phone</h4>
-                <p>+383 39 450552</p>
-              </div>
-            </div>
-            <div class="contact-info-card">
-              <div class="contact-icon">📧</div>
-              <div>
-                <h4>Email</h4>
-                <p>info@qumshtorjavita.com</p>
-                <p>sales@qumshtorjavita.com</p>
-              </div>
-            </div>
-            <div class="contact-info-card">
-              <div class="contact-icon">📍</div>
-              <div>
-                <h4>Address</h4>
-                <p>Rudina Nr. 91, 31000 Istog, Kosovë</p>
-                <a href="https://maps.google.com/?q=Istog+Kosovo" target="_blank" class="btn btn-outline btn-sm" style="margin-top:6px">Open in Google Maps</a>
-              </div>
-            </div>
-            <div class="contact-info-card">
-              <div class="contact-icon">🕐</div>
-              <div>
-                <h4>Business Hours</h4>
-                <p>Mon - Fri: 8:00 - 18:00</p>
-                <p>Sat: 8:00 - 14:00</p>
-                <p>Sun: Closed</p>
-              </div>
-            </div>
+        <div>
+          <h2 style="margin-bottom:1rem">Get in Touch</h2>
+          <div class="contact-info-card">
+            <div class="contact-icon">📍</div>
+            <div><h4>Address</h4><p>Rudina Nr. 91, 31000 Istog, Kosovë</p></div>
           </div>
-
-          <!-- Social -->
-          <div class="contact-social">
-            <h4>Follow Us</h4>
-            <div class="contact-social-links">
-              <a href="#" class="social-link" data-platform="facebook" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2" style="vertical-align:middle"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook</a>
-              <a href="#" class="social-link" data-platform="instagram" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="#E1306C" style="vertical-align:middle"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg> Instagram</a>
-              <a href="#" class="social-link" data-platform="x" aria-label="X (Twitter)"><svg width="18" height="18" viewBox="0 0 24 24" fill="#000" style="vertical-align:middle"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X</a>
+          <div class="contact-info-card">
+            <div class="contact-icon">📞</div>
+            <div><h4>Phone</h4><p>+383 39 450552</p></div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-icon">📧</div>
+            <div><h4>Email</h4><p>info@qumeshtorjavita.com</p></div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-icon">🕐</div>
+            <div><h4>Business Hours</h4><p>Mon–Fri: 08:00–17:00<br>Sat: 08:00–14:00</p></div>
+          </div>
+          <div class="map-container" style="margin:1rem 0">
+            <iframe src="https://maps.google.com/maps?q=Qum%C3%ABshtorja+Vita+Rudina+Istog+Kosovo&t=m&z=15&output=embed&iwloc=near" width="100%" height="200" style="border:0;border-radius:12px" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Qumështorja Vita Location"></iframe>
+          </div>
+          <div style="margin-top:1.5rem">
+            <h3 style="margin-bottom:8px">Follow Us</h3>
+            <div style="display:flex;gap:12px">
+              <a href="https://facebook.com/qumshtorjavita" target="_blank" class="social-link" data-platform="facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2" style="vertical-align:middle"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> Facebook</a>
+              <a href="https://instagram.com/qumshtorjavita" target="_blank" class="social-link" data-platform="instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="#E1306C" style="vertical-align:middle"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg> Instagram</a>
+              <a href="#" target="_blank" class="social-link" data-platform="x"><svg width="18" height="18" viewBox="0 0 24 24" fill="#000" style="vertical-align:middle"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X</a>
             </div>
           </div>
         </div>
@@ -125,20 +122,24 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <span class="footer-logo"><img src="images/vita-logo.png" alt="" style="width:28px;height:28px;vertical-align:middle;margin-right:6px">Qumshtorja <strong>Vita</strong></span>
+          <span class="footer-logo"><img src="images/vita-logo.png" alt="" style="width:40px;height:40px;vertical-align:middle;margin-right:6px">Qumështorja <strong>Vita</strong></span>
           <p>Pure quality dairy products from the heart of Kosovo.</p>
-          <div class="footer-social"><a href="https://facebook.com/qumshtorjavita" aria-label="Facebook" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2" style="vertical-align:middle"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://instagram.com/qumshtorjavita" aria-label="Instagram" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#E1306C" style="vertical-align:middle"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="#" aria-label="X (Twitter)" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#000" style="vertical-align:middle"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+          <div class="footer-social">
+            <a href="https://facebook.com/qumshtorjavita" aria-label="Facebook" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2" style="vertical-align:middle"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+            <a href="https://instagram.com/qumshtorjavita" aria-label="Instagram" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#E1306C" style="vertical-align:middle"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+            <a href="#" aria-label="X (Twitter)" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#000" style="vertical-align:middle"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
         </div>
-        <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="products.html">Products</a></li><li><a href="nutrition.html">Nutrition</a></li></ul></div>
+        <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="products.html">Products</a></li><li><a href="recipes.html">Recipes</a></li></ul></div>
         <div class="footer-links"><h4>More</h4><ul><li><a href="game.html">Play Game</a></li><li><a href="leaderboard.html">Leaderboard</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-        <div class="footer-contact"><h4>Contact</h4><p>📞 +383 44 123 456</p><p>📧 info@qumshtorjavita.com</p><p>📍 Rudina Nr. 91, 31000 / Istog, Kosovë</p></div>
+        <div class="footer-contact"><h4>Contact</h4><p>📞 +383 39 450552</p><p>📧 info@qumeshtorjavita.com</p><p>📍 Rudina Nr. 91, 31000 / Istog, Kosovë</p></div>
       </div>
-      <div class="footer-bottom"><p>&copy; 2026 Qumshtorja Vita. All rights reserved.</p></div>
+      <div class="footer-bottom"><p>&copy; 2026 Qumështorja Vita. All rights reserved.</p></div>
     </div>
   </footer>
 
   <script src="js/storage.js"></script>
   <script src="js/ui.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/i18n.js"></script>
 </body>
 </html>

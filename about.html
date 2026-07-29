@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us — Qumshtorja Vita</title>
+  <title>About Us — Qumështorja Vita</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -12,17 +12,15 @@
   <nav class="navbar" id="navbar">
     <div class="nav-container">
       <a href="index.html" class="nav-logo">
-        <img src="images/vita-logo.png" alt="Qumshtorja Vita" style="width:36px;height:36px;flex-shrink:0">
-        <span class="logo-text">Qumshtorja <strong>Vita</strong></span>
+        <img src="images/vita-logo.png" alt="Qumështorja Vita" style="width:67px;height:67px;flex-shrink:0">
+        <span class="logo-text">Qumështorja <strong>Vita</strong></span>
       </a>
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="about.html" class="active" data-i18n="nav_about">About</a></li>
         <li><a href="products.html">Products</a></li>
-        <li><a href="nutrition.html">Nutrition</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
         <li><a href="game.html" class="nav-cta">🎮 Play Game</a></li>
         <li><a href="leaderboard.html">Leaderboard</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -30,130 +28,56 @@
     </div>
   </nav>
 
-  <!-- Page Hero -->
   <section class="page-hero page-hero-about">
     <div class="page-hero-content">
-      <h1>Me ty u rrita</h1>
+      <h1 data-i18n-html="about_hero">Me ty u rrita</h1>
       <p>+20 vite — qumështi i parë në Kosovë i përpunuar me teknologjinë UHT</p>
     </div>
   </section>
 
-  <!-- Story Section -->
   <section class="section section-light">
     <div class="container">
-      <div class="about-story fade-in">
-        <div class="about-story-text">
-          <span class="section-tag">Our Journey</span>
-          <h2>Fresh Thinking.<br>Fresh Dairy.</h2>
-          <p>Vita is Kosovo's first milk brand produced using UHT (Ultra-High Temperature) technology, launched by <strong>Devolli Group</strong> in 2003 in partnership with <strong>Tetra Pak</strong>. From fresh milk to yogurt, cream, and cheese, Vita embodies quality, innovation, and trust.</p>
-          <p>Every drop of Vita milk passes through rigorous testing, from farm collection to packaging, ensuring unmatched purity and nutrition. With over <strong>280 employees</strong> and thousands of collaborating farmers, Vita stands as the region's leader in dairy production and export.</p>
-        </div>
-        <div class="about-story-visual">
-          <div class="story-card">
-            <div class="story-year">2003</div>
-            <div class="story-desc">Founded by Devolli Group with Tetra Pak</div>
-          </div>
-          <div class="story-card">
-            <div class="story-year">20+</div>
-            <div class="story-desc">Years of quality dairy production</div>
-          </div>
-          <div class="story-card">
-            <div class="story-year">280+</div>
-            <div class="story-desc">Employees across Kosovo</div>
-          </div>
-          <div class="story-card">
-            <div class="story-year">1000+</div>
-            <div class="story-desc">Collaborating farmers</div>
-          </div>
-        </div>
+      <div class="section-header fade-in"><span class="section-tag">Our Journey</span><h2>Fresh Thinking.<br>Fresh Dairy.</h2>
+        <p>Vita is Kosovo's first milk brand produced using UHT (Ultra-High Temperature) technology, launched by <strong>Devolli Group</strong> in 2003 in partnership with <strong>Tetra Pak</strong>. From fresh milk to yogurt, cream, and cheese, Vita embodies quality, innovation, and trust.</p>
+        <p>Every drop of Vita milk passes through rigorous testing, from farm collection to packaging, ensuring unmatched purity and nutrition. With over <strong>280 employees</strong> and thousands of collaborating farmers, Vita stands as the region's leader in dairy production and export.</p>
+      </div>
+      <div class="hero-stats" style="justify-content:center;margin:2rem 0">
+        <div class="stat-item"><span class="stat-number">2003</span><span class="stat-label">Founded by Devolli Group with Tetra Pak</span></div>
+        <div class="stat-item"><span class="stat-number">20+</span><span class="stat-label">Years of quality dairy production</span></div>
+        <div class="stat-item"><span class="stat-number">280+</span><span class="stat-label">Employees across Kosovo</span></div>
+        <div class="stat-item"><span class="stat-number">1000+</span><span class="stat-label">Collaborating farmers</span></div>
       </div>
     </div>
   </section>
 
-  <!-- Mission & Values -->
   <section class="section section-green">
     <div class="container">
-      <div class="mission-grid fade-in">
-        <div class="mission-card">
-          <div class="mission-icon">✅</div>
-          <h3>Quality</h3>
-          <p>Every drop passes rigorous testing — from farm collection to packaging — ensuring unmatched purity and nutrition.</p>
-        </div>
-        <div class="mission-card">
-          <div class="mission-icon">💡</div>
-          <h3>Innovation</h3>
-          <p>First in Kosovo with UHT technology. Continuously advancing dairy processing with state-of-the-art equipment.</p>
-        </div>
-        <div class="mission-card">
-          <div class="mission-icon">🤝</div>
-          <h3>Trust</h3>
-          <p>20+ years of serving Kosovar families. A brand built on transparency, safety, and commitment to our community.</p>
-        </div>
+      <div class="features-grid">
+        <div class="feature-card fade-in"><div class="feature-icon">✅</div><h3>Quality</h3><p>Every drop passes rigorous testing — from farm collection to packaging — ensuring unmatched purity and nutrition.</p></div>
+        <div class="feature-card fade-in"><div class="feature-icon">💡</div><h3>Innovation</h3><p>First in Kosovo with UHT technology. Continuously advancing dairy processing with state-of-the-art equipment.</p></div>
+        <div class="feature-card fade-in"><div class="feature-icon">🤝</div><h3>Trust</h3><p>20+ years of serving Kosovar families. A brand built on transparency, safety, and commitment to our community.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- UHT Technology -->
   <section class="section section-light">
     <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-tag">Technology</span>
-        <h2>UHT — Ultra-High Temperature</h2>
-        <p>The technology behind every Vita product.</p>
-      </div>
-      <div class="standards-list fade-in">
-        <div class="standard-item">
-          <div class="standard-number">01</div>
-          <div class="standard-content">
-            <h3>Farm Collection</h3>
-            <p>Fresh milk is collected daily from trusted local farms. Every batch is tested for purity, antibiotics, and bacteria before acceptance.</p>
-          </div>
-        </div>
-        <div class="standard-item">
-          <div class="standard-number">02</div>
-          <div class="standard-content">
-            <h3>UHT Processing</h3>
-            <p>Milk is heated to 135–150°C for 2–4 seconds, eliminating harmful bacteria while preserving nutrients and taste. No preservatives needed.</p>
-          </div>
-        </div>
-        <div class="standard-item">
-          <div class="standard-number">03</div>
-          <div class="standard-content">
-            <h3>Tetra Pak Aseptic Packaging</h3>
-            <p>Six-layer aseptic cartons protect the milk from light, air, and bacteria — keeping it fresh for months without refrigeration until opened.</p>
-          </div>
-        </div>
-        <div class="standard-item">
-          <div class="standard-number">04</div>
-          <div class="standard-content">
-            <h3>Distribution</h3>
-            <p>Products are distributed across Kosovo and exported throughout the region, reaching thousands of homes, stores, and restaurants daily.</p>
-          </div>
-        </div>
+      <div class="section-header fade-in"><span class="section-tag">Technology</span><h2>UHT — Ultra-High Temperature</h2><p>The technology behind every Vita product.</p></div>
+      <div class="features-grid">
+        <div class="feature-card fade-in"><div class="feature-icon">01</div><h3>Farm Collection</h3><p>Fresh milk is collected daily from trusted local farms. Every batch is tested for purity, antibiotics, and bacteria before acceptance.</p></div>
+        <div class="feature-card fade-in"><div class="feature-icon">02</div><h3>UHT Processing</h3><p>Milk is heated to 135–150°C for 2–4 seconds, eliminating harmful bacteria while preserving nutrients and taste. No preservatives needed.</p></div>
+        <div class="feature-card fade-in"><div class="feature-icon">03</div><h3>Tetra Pak Aseptic Packaging</h3><p>Six-layer aseptic cartons protect the milk from light, air, and bacteria — keeping it fresh for months without refrigeration until opened.</p></div>
+        <div class="feature-card fade-in"><div class="feature-icon">04</div><h3>Distribution</h3><p>Products are distributed across Kosovo and exported throughout the region, reaching thousands of homes, stores, and restaurants daily.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Devolli Group -->
-  <section class="section section-cream">
+  <section class="section section-dark">
     <div class="container">
-      <div class="about-story fade-in">
-        <div class="about-story-text">
-          <span class="section-tag">Part of</span>
-          <h2>Devolli Group</h2>
-          <p>Qumështorja Vita is a proud member of <strong>Devolli Group</strong>, one of Kosovo's largest and most respected business conglomerates. The group's diverse portfolio spans dairy, beverages, construction, and media.</p>
-          <p>This partnership provides Vita with the resources, expertise, and stability needed to maintain its position as Kosovo's leading dairy producer.</p>
-        </div>
-        <div class="about-story-visual">
-          <div class="story-card" style="background:linear-gradient(135deg,#1e5fbb,#154a8a)">
-            <div class="story-year">🏢</div>
-            <div class="story-desc">Devolli Group</div>
-          </div>
-          <div class="story-card" style="background:linear-gradient(135deg,#2d8a4e,#1e6b35)">
-            <div class="story-year">🥛</div>
-            <div class="story-desc">Qumështorja Vita</div>
-          </div>
-        </div>
+      <div class="section-header fade-in"><span class="section-tag section-tag-light">Part Of</span><h2 class="text-white">Devolli Group</h2><p class="text-white-80">Qumështorja Vita is a proud member of <strong>Devolli Group</strong>, one of Kosovo's largest and most respected business conglomerates. The group's diverse portfolio spans dairy, beverages, construction, and media.</p></div>
+      <div class="features-grid">
+        <div class="feature-card fade-in"><div class="feature-icon">🏢</div><h3>Devolli Group</h3></div>
+        <div class="feature-card fade-in"><div class="feature-icon">🥛</div><h3>Qumështorja Vita</h3></div>
       </div>
     </div>
   </section>
@@ -162,7 +86,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <span class="footer-logo"><img src="images/vita-logo.png" alt="" style="width:28px;height:28px;vertical-align:middle;margin-right:6px">Qumshtorja <strong>Vita</strong></span>
+          <span class="footer-logo"><img src="images/vita-logo.png" alt="" style="width:40px;height:40px;vertical-align:middle;margin-right:6px">Qumështorja <strong>Vita</strong></span>
           <p>Pure quality dairy products from the heart of Kosovo.</p>
           <div class="footer-social">
             <a href="https://facebook.com/qumshtorjavita" aria-label="Facebook" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2" style="vertical-align:middle"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
@@ -170,38 +94,17 @@
             <a href="#" aria-label="X (Twitter)" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#000" style="vertical-align:middle"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
           </div>
         </div>
-        <div class="footer-links">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="products.html">Products</a></li>
-            <li><a href="nutrition.html">Nutrition</a></li>
-          </ul>
-        </div>
-        <div class="footer-links">
-          <h4>More</h4>
-          <ul>
-            <li><a href="game.html">Play Game</a></li>
-            <li><a href="leaderboard.html">Leaderboard</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer-contact">
-          <h4>Contact</h4>
-          <p>📞 +383 39 450552</p>
-          <p>📧 info@qumshtorjavita.com</p>
-          <p>📍 Rudina Nr. 91, 31000 / Istog, Kosovë</p>
-        </div>
+        <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="products.html">Products</a></li><li><a href="recipes.html">Recipes</a></li></ul></div>
+        <div class="footer-links"><h4>More</h4><ul><li><a href="game.html">Play Game</a></li><li><a href="leaderboard.html">Leaderboard</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-contact"><h4>Contact</h4><p>📞 +383 39 450552</p><p>📧 info@qumeshtorjavita.com</p><p>📍 Rudina Nr. 91, 31000 / Istog, Kosovë</p></div>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 Qumshtorja Vita. All rights reserved.</p>
-      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Qumështorja Vita. All rights reserved.</p></div>
     </div>
   </footer>
 
   <script src="js/storage.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/i18n.js"></script>
 </body>
 </html>
