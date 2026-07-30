@@ -51,18 +51,23 @@
     <div class="container">
       <div class="section-header fade-in"><span class="section-tag">Our Promise</span><h2 data-i18n="home_quality_title">Quality You Can Trust</h2><p>Every Vita product goes through rigorous quality control from farm to table.</p></div>
       <div class="features-grid">
-        <div class="feature-card fade-in"><div class="feature-icon">🐄</div><h3 data-i18n="home_farm">Farm Fresh</h3><p>Our milk comes from carefully tended cows raised on local Kosovo farms with the highest animal welfare standards.</p></div>
-        <div class="feature-card fade-in"><div class="feature-icon">🔬</div><h3 data-i18n="home_lab">Lab Tested</h3><p>Every batch undergoes thorough laboratory testing to ensure purity, freshness, and nutritional excellence.</p></div>
-        <div class="feature-card fade-in"><div class="feature-icon">❄️</div><h3 data-i18n="home_cold">Cold Chain</h3><p>From production to delivery, our cold chain system preserves freshness at every step of the journey.</p></div>
-        <div class="feature-card fade-in"><div class="feature-icon">🌍</div><h3 data-i18n="home_sustainable">Sustainable</h3><p>We're committed to eco-friendly farming, reduced packaging waste, and supporting our local communities.</p></div>
+        <div class="feature-card fade-in"><img src="images/factory.png" alt="Farm Fresh" class="feature-img" loading="lazy"><h3>Farm Fresh</h3><p>Our milk comes from carefully tended cows raised on local Kosovo farms with the highest animal welfare standards.</p></div>
+        <div class="feature-card fade-in"><img src="images/lab-testing1.png" alt="Lab Tested" class="feature-img" loading="lazy"><h3>Lab Tested</h3><p>Every batch undergoes thorough laboratory testing to ensure purity, freshness, and nutritional excellence.</p></div>
+        <div class="feature-card fade-in"><img src="images/lab-testing.png" alt="Cold Chain" class="feature-img" loading="lazy"><h3>Cold Chain</h3><p>From production to delivery, our cold chain system preserves freshness at every step of the journey.</p></div>
+        <div class="feature-card fade-in"><img src="images/vita-factory.webp" alt="Sustainable" class="feature-img" loading="lazy"><h3>Sustainable</h3><p>We're committed to eco-friendly farming, reduced packaging waste, and supporting our local communities.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section section-green">
+  <section class="section" style="background:linear-gradient(135deg,#1a237e,#1565c0)">
     <div class="container">
       <div class="section-header fade-in"><span class="section-tag section-tag-light">Our Products</span><h2 class="text-white" data-i18n="home_favorites">Vita Favorites</h2><p class="text-white-80">Discover our most-loved dairy products, made with care and tradition.</p></div>
-      <div class="products-grid" id="featuredProducts"></div>
+      <div class="carousel" id="featuredCarousel">
+        <button class="carousel-arrow carousel-prev" onclick="slideCarousel(1)">‹</button>
+        <div class="carousel-track" id="carouselTrack"></div>
+        <button class="carousel-arrow carousel-next" onclick="slideCarousel(-1)">›</button>
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
       <div class="section-cta"><a href="products.html" class="btn btn-white btn-lg">View All Products →</a></div>
     </div>
   </section>
@@ -77,7 +82,7 @@
           <ul class="game-promo-features"><li>✅ 5 Challenging Levels</li><li>✅ Score Tracking & Accuracy Rating</li><li>✅ Local Leaderboard</li><li>✅ Unlockable Achievements</li></ul>
           <a href="game.html" class="btn btn-primary btn-lg">Start Playing →</a>
         </div>
-        <div class="game-promo-visual"><div class="game-preview-box"><span class="game-preview-icon">🎯</span><span>Quality Inspector Ready</span></div></div>
+        <div class="game-promo-visual"><div class="game-preview-box"><span class="game-preview-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2d8a4e" stroke-width="2"><circle cx="12" cy="6" r="4"/><path d="M12 10v4"/><path d="M8 14l-4 4M16 14l4 4"/><circle cx="12" cy="18" r="2"/></svg></span><span>Quality Inspector Ready</span></div></div>
       </div>
     </div>
   </section>
@@ -86,9 +91,9 @@
     <div class="container">
       <div class="section-header fade-in"><span class="section-tag">Testimonials</span><h2 data-i18n="home_testimonials">What People Say</h2></div>
       <div class="testimonials-grid">
-        <div class="testimonial-card fade-in"><div class="testimonial-stars">⭐⭐⭐⭐⭐</div><p>"Vita milk is the freshest I've ever tasted. My whole family loves it — especially the chocolate milk!"</p><div class="testimonial-author"><div class="testimonial-avatar">A</div><div><strong>Arta K.</strong><span>Prishtina</span></div></div></div>
-        <div class="testimonial-card fade-in"><div class="testimonial-stars">⭐⭐⭐⭐⭐</div><p>"Their cheese is exceptional. You can really taste the quality and care that goes into every product."</p><div class="testimonial-author"><div class="testimonial-avatar">B</div><div><strong>Besian M.</strong><span>Ferizaj</span></div></div></div>
-        <div class="testimonial-card fade-in"><div class="testimonial-stars">⭐⭐⭐⭐⭐</div><p>"As a chef, I only use Vita products. The consistency and freshness are unmatched in Kosovo."</p><div class="testimonial-author"><div class="testimonial-avatar">D</div><div><strong>Drita H.</strong><span>Peja</span></div></div></div>
+        <div class="testimonial-card fade-in"><div class="testimonial-stars">⭐⭐⭐⭐⭐</div><p>"Vita milk is the freshest I've ever tasted. My whole family loves it — especially the chocolate milk!"</p><div class="testimonial-author"><div class="testimonial-avatar"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2d8a4e"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-7 8-7s8 3 8 7"/></svg></div><div><strong>Arta K.</strong><span>Prishtina</span></div></div></div>
+        <div class="testimonial-card fade-in"><div class="testimonial-stars">⭐⭐⭐⭐⭐</div><p>"Their cheese is exceptional. You can really taste the quality and care that goes into every product."</p><div class="testimonial-author"><div class="testimonial-avatar"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2d8a4e"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-7 8-7s8 3 8 7"/></svg></div><div><strong>Besian M.</strong><span>Ferizaj</span></div></div></div>
+        <div class="testimonial-card fade-in"><div class="testimonial-stars">⭐⭐⭐⭐⭐</div><p>"As a chef, I only use Vita products. The consistency and freshness are unmatched in Kosovo."</p><div class="testimonial-author"><div class="testimonial-avatar"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2d8a4e"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-7 8-7s8 3 8 7"/></svg></div><div><strong>Drita H.</strong><span>Peja</span></div></div></div>
       </div>
     </div>
   </section>

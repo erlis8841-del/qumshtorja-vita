@@ -112,8 +112,21 @@ const I18N = {
     this.current = lang;
     localStorage.setItem('vita_lang', lang);
     this.translate();
-    document.querySelectorAll('.lang-btn').forEach(b => {
-      b.classList.toggle('active', b.dataset.lang === lang);
+    // Update toggle button flag + name
+    const toggle = document.querySelector('.lang-toggle');
+    if (toggle) {
+      const names = { en:'EN', sq:'SQ', de:'DE', fr:'FR' };
+      const svgs = {
+        en: '<svg width="16" height="12" viewBox="0 0 60 30"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>',
+        sq: '<svg width="16" height="12" viewBox="0 0 70 50"><rect width="70" height="50" fill="#E41E20"/><path d="M35 15l-2-4h-3l2-3-1-4 3 1 3-1-1 4 2 3h-3zm0-3" fill="#000"/><path d="M28 18c0-5 4-8 7-8s7 3 7 8c0 6-3 9-7 12-4-3-7-6-7-12z" fill="#000"/><path d="M33 16c0-4 3-6 5-6s5 2 5 6c0 5-2 7-5 10-3-3-5-5-5-10z" fill="#E41E20"/></svg>',
+        de: '<svg width="16" height="12" viewBox="0 0 60 30"><rect width="60" height="10" fill="#000"/><rect width="60" height="10" y="10" fill="#DD0000"/><rect width="60" height="10" y="20" fill="#FFCE00"/></svg>',
+        fr: '<svg width="16" height="12" viewBox="0 0 60 30"><rect width="20" height="30" fill="#002395"/><rect width="20" height="30" x="20" fill="#fff"/><rect width="20" height="30" x="40" fill="#ED2939"/></svg>'
+      };
+      toggle.innerHTML = svgs[lang] + ' ' + names[lang] + ' ▾';
+    }
+    // Update active state on options
+    document.querySelectorAll('.lang-option').forEach(b => {
+      b.classList.toggle('active', b.textContent.trim().includes(names[lang]));
     });
     // Re-render recipes if on recipes page
     if (typeof renderRecipes === 'function') renderRecipes();
@@ -127,13 +140,25 @@ const I18N = {
     const div = document.createElement('div');
     div.id = 'langSwitcher';
     div.className = 'lang-switcher';
-    const flags = { en:'🇬🇧', sq:'🇦🇱', de:'🇩🇪', fr:'🇫🇷' };
     const names = { en:'EN', sq:'SQ', de:'DE', fr:'FR' };
+    const flagSVG = {
+      en: '<svg width="16" height="12" viewBox="0 0 60 30"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>',
+      sq: '<svg width="16" height="12" viewBox="0 0 70 50"><rect width="70" height="50" fill="#E41E20"/><path d="M35 15l-2-4h-3l2-3-1-4 3 1 3-1-1 4 2 3h-3zm0-3" fill="#000"/><path d="M28 18c0-5 4-8 7-8s7 3 7 8c0 6-3 9-7 12-4-3-7-6-7-12z" fill="#000"/><path d="M33 16c0-4 3-6 5-6s5 2 5 6c0 5-2 7-5 10-3-3-5-5-5-10z" fill="#E41E20"/></svg>',
+      de: '<svg width="16" height="12" viewBox="0 0 60 30"><rect width="60" height="10" fill="#000"/><rect width="60" height="10" y="10" fill="#DD0000"/><rect width="60" height="10" y="20" fill="#FFCE00"/></svg>',
+      fr: '<svg width="16" height="12" viewBox="0 0 60 30"><rect width="20" height="30" fill="#002395"/><rect width="20" height="30" x="20" fill="#fff"/><rect width="20" height="30" x="40" fill="#ED2939"/></svg>'
+    };
     div.innerHTML = `
-      <button class="lang-toggle" onclick="document.getElementById('langMenu').classList.toggle('open')">${flags[this.current]} ${names[this.current]} ▾</button>
+      <button class="lang-toggle" onclick="document.getElementById('langMenu').classList.toggle('open')">${flagSVG[this.current]} ${names[this.current]} ▾</button>
       <div class="lang-menu" id="langMenu">
-        ${Object.entries(flags).map(([l,f]) => `<button class="lang-option${l===this.current?' active':''}" onclick="I18N.setLang('${l}');document.getElementById('langMenu').classList.remove('open')">${f} ${names[l]}</button>`).join('')}
+        ${Object.entries(flagSVG).map(([l,f]) => `<button class="lang-option${l===this.current?' active':''}" onclick="document.getElementById('langMenu').classList.remove('open');I18N.setLang('${l}')">${f} ${names[l]}</button>`).join('')}
       </div>`;
+
+    // Close menu when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!document.getElementById('langSwitcher').contains(e.target)) {
+        document.getElementById('langMenu').classList.remove('open');
+      }
+    });
     nav.appendChild(div);
   }
 };

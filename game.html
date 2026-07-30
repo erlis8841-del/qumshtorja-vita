@@ -3,174 +3,94 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vita Quality Control Challenge — Qumshtorja Vita</title>
+  <title>Vita Quality Control Challenge — Qumështorja Vita</title>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/game.css">
   <link rel="stylesheet" href="css/responsive.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>.game-full{position:fixed;inset:0;z-index:500;background:#1a1a2e;display:none}.game-full:not(.hidden){display:flex;flex-direction:column;align-items:center;justify-content:center}.game-full canvas{display:block;max-width:100vw;max-height:100vh}</style>
 </head>
-<body class="game-page">
+<body>
   <nav class="navbar" id="navbar">
     <div class="nav-container">
       <a href="index.html" class="nav-logo">
         <img src="images/vita-logo.png" alt="Qumështorja Vita" style="width:67px;height:67px;flex-shrink:0">
         <span class="logo-text">Qumështorja <strong>Vita</strong></span>
       </a>
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="products.html">Products</a></li>
         <li><a href="recipes.html">Recipes</a></li>
         <li><a href="game.html" class="active nav-cta">🎮 Play Game</a></li>
-                <li><a href="leaderboard.html">Leaderboard</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                      </ul>
+        <li><a href="leaderboard.html">Leaderboard</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
     </div>
+  </nav>
 
-  <!-- Game Container -->
   <main class="game-container">
-    <!-- Main Menu -->
+    <!-- Menu -->
     <div class="game-screen" id="menuScreen">
       <div class="game-menu">
         <h1 class="game-title">🥛 Vita Quality<br>Control Challenge</h1>
         <p class="game-subtitle">Can you inspect every stage of production before time runs out?</p>
         <div class="game-levels-preview">
-          <div class="level-dot active">🐄</div>
-          <div class="level-connector"></div>
-          <div class="level-dot">🏭</div>
-          <div class="level-connector"></div>
-          <div class="level-dot">📦</div>
-          <div class="level-connector"></div>
-          <div class="level-dot">🚛</div>
-          <div class="level-connector"></div>
+          <div class="level-dot active">🐄</div><div class="level-connector"></div>
+          <div class="level-dot">🏭</div><div class="level-connector"></div>
+          <div class="level-dot">📦</div><div class="level-connector"></div>
+          <div class="level-dot">🚛</div><div class="level-connector"></div>
           <div class="level-dot">🏁</div>
         </div>
         <div class="game-menu-buttons">
-          <button class="btn btn-primary btn-lg game-start-btn" id="startGameBtn">
-            ▶ Start Inspection
-          </button>
-          <button class="btn btn-outline btn-lg" id="howToPlayBtn">
-            📖 How to Play
-          </button>
-        </div>
-        <div class="game-menu-stats" id="menuStats">
-          <div class="menu-stat">
-            <span class="menu-stat-label">Best Score</span>
-            <span class="menu-stat-value" id="menuBestScore">0</span>
-          </div>
-          <div class="menu-stat">
-            <span class="menu-stat-label">Best Accuracy</span>
-            <span class="menu-stat-value" id="menuBestAccuracy">0%</span>
-          </div>
-          <div class="menu-stat">
-            <span class="menu-stat-label">Games Played</span>
-            <span class="menu-stat-value" id="menuGamesPlayed">0</span>
-          </div>
+          <button class="btn btn-primary btn-lg game-start-btn" id="startGameBtn">▶ Start Inspection</button>
+          <button class="btn btn-outline btn-lg" id="howToPlayBtn">📖 How to Play</button>
         </div>
       </div>
+    </div>
 
-    <!-- How to Play Screen -->
+    <!-- How to Play -->
     <div class="game-screen hidden" id="howToPlayScreen">
       <div class="game-menu">
         <h1>📖 How to Play</h1>
         <div class="howto-content">
-          <div class="howto-step">
-            <span class="howto-num">1</span>
-            <div><strong>Move Around</strong><br>Use <kbd>← →</kbd> arrow keys to walk your inspector through the factory. Look for ❗ marks!</div>
-          </div>
-          <div class="howto-step">
-            <span class="howto-num">2</span>
-            <div><strong>Start Tasks</strong><br>Stand next to a glowing station and press <kbd>ENTER</kbd>. Each station has a unique mini-game!</div>
-          </div>
-          <div class="howto-step">
-            <span class="howto-num">3</span>
-            <div><strong>Complete Challenges</strong><br>Click rapidly, match items, adjust dials, sweep floors, drag objects — real quality control tasks!</div>
-          </div>
-          <div class="howto-step">
-            <span class="howto-num">4</span>
-            <div><strong>Complete All 5 Levels</strong><br>Farm → Factory → Packaging → Truck → Delivery. Become the Master Inspector!</div>
-          </div>
+          <div class="howto-step"><span class="howto-num">1</span><div><strong>Move Around</strong><br>Use <kbd>← →</kbd> arrow keys to walk your inspector through the factory. Look for ❗ marks!</div></div>
+          <div class="howto-step"><span class="howto-num">2</span><div><strong>Start Tasks</strong><br>Stand next to a glowing station and press <kbd>ENTER</kbd>. Each station has a unique mini-game!</div></div>
+          <div class="howto-step"><span class="howto-num">3</span><div><strong>Complete Challenges</strong><br>Click rapidly, match items, adjust dials, sweep floors, drag objects — real quality control tasks!</div></div>
+          <div class="howto-step"><span class="howto-num">4</span><div><strong>Complete All 5 Levels</strong><br>Farm → Factory → Packaging → Truck → Delivery. Become the Master Inspector!</div></div>
         </div>
         <button class="btn btn-primary btn-lg" id="backToMenuBtn">← Back to Menu</button>
       </div>
-
-    <!-- Game Canvas -->
-    <div class="game-screen hidden" id="gameScreen">
-      <div class="game-hud" id="gameHUD">
-        <div class="hud-left">
-          <span class="hud-level" id="hudLevel">Level 1: Farm</span>
-        </div>
-        <div class="hud-center">
-          <span class="hud-score" id="hudScore">Score: 0</span>
-          <span class="hud-combo hidden" id="hudCombo">🔥 x2</span>
-        </div>
-        <div class="hud-right">
-          <span class="hud-timer" id="hudTimer">⏱ 60s</span>
-          <span class="hud-accuracy" id="hudAccuracy">🎯 100%</span>
-        </div>
-      </div>
-      <canvas id="gameCanvas"></canvas>
-      <div class="game-controls">
-        <span style="color:rgba(255,255,255,0.6);font-size:0.8rem">← → Move &nbsp;|&nbsp; ENTER Start Task &nbsp;|&nbsp; ESC Cancel</span>
-        <button class="btn btn-sm btn-outline" id="pauseBtn">⏸ Pause</button>
-        <button class="btn btn-sm btn-outline" id="restartBtn">🔄 Restart</button>
-      </div>
-
-    <!-- Pause Overlay -->
-    <div class="game-overlay hidden" id="pauseOverlay">
-      <div class="overlay-content">
-        <h2>⏸ Game Paused</h2>
-        <button class="btn btn-primary btn-lg" id="resumeBtn">▶ Resume</button>
-        <button class="btn btn-outline btn-lg" id="quitToMenuBtn">🏠 Main Menu</button>
-      </div>
-
-    <!-- Level Complete Overlay -->
-    <div class="game-overlay hidden" id="levelCompleteOverlay">
-      <div class="overlay-content level-complete-content">
-        <h2 id="levelCompleteTitle">✅ Level Complete!</h2>
-        <div class="level-stars" id="levelStars">⭐⭐⭐</div>
-        <div class="level-stats">
-          <div class="level-stat"><span>Score</span><strong id="lcScore">0</strong></div>
-          <div class="level-stat"><span>Accuracy</span><strong id="lcAccuracy">0%</strong></div>
-          <div class="level-stat"><span>Time Bonus</span><strong id="lcBonus">0</strong></div>
-        </div>
-        <button class="btn btn-primary btn-lg" id="nextLevelBtn">▶ Next Level</button>
-      </div>
-
-    <!-- Game Over Overlay -->
-    <div class="game-overlay hidden" id="gameOverOverlay">
-      <div class="overlay-content game-over-content">
-        <h2>⏰ Time's Up!</h2>
-        <p>You ran out of time. Keep practicing!</p>
-        <div class="level-stats">
-          <div class="level-stat"><span>Score</span><strong id="goScore">0</strong></div>
-          <div class="level-stat"><span>Accuracy</span><strong id="goAccuracy">0%</strong></div>
-        </div>
-        <button class="btn btn-primary btn-lg" id="retryBtn">🔄 Try Again</button>
-        <button class="btn btn-outline btn-lg" id="goToMenuBtn">🏠 Main Menu</button>
-      </div>
-
-    <!-- Victory Overlay -->
-    <div class="game-overlay hidden" id="victoryOverlay">
-      <div class="overlay-content victory-content">
-        <h1>🎉 Congratulations!</h1>
-        <p class="victory-subtitle">You are a <strong>Master Quality Inspector!</strong></p>
-        <div class="confetti-container" id="confettiContainer"></div>
-        <div class="level-stats final-stats">
-          <div class="level-stat"><span>Total Score</span><strong id="victoryScore">0</strong></div>
-          <div class="level-stat"><span>Final Accuracy</span><strong id="victoryAccuracy">0%</strong></div>
-          <div class="level-stat"><span>Achievement</span><strong id="victoryAchievement">🏆</strong></div>
-        </div>
-        <div class="victory-name-input">
-          <label for="playerNameInput">Enter your name for the leaderboard:</label>
-          <input type="text" id="playerNameInput" placeholder="Your Name" maxlength="20">
-          <button class="btn btn-primary btn-lg" id="saveScoreBtn">💾 Save Score</button>
-        </div>
-        <button class="btn btn-outline btn-lg" id="playAgainBtn">🔄 Play Again</button>
-      </div>
     </div>
 
+    <!-- Game Canvas Fullscreen -->
+    <div class="game-full hidden" id="gameScreen">
+      <canvas id="gameCanvas"></canvas>
+      <div class="game-hud" id="gameHUD">
+        <div class="hud-left"><span class="hud-level" id="hudLevel">Level 1: Farm</span></div>
+        <div class="hud-right"><span class="hud-score" id="hudScore">Score: 0</span><span class="hud-acc" id="hudAccuracy">🎯 100%</span><span class="hud-timer" id="hudTimer">⏱ 85s</span></div>
+      </div>
+      <button class="game-pause-btn" id="pauseBtn">⏸</button>
+    </div>
 
+    <!-- Pause -->
+    <div class="game-overlay hidden" id="pauseOverlay"><div class="overlay-content"><h2>⏸ Paused</h2><button class="btn btn-primary btn-lg" id="resumeBtn">▶ Resume</button><button class="btn btn-outline" id="quitToMenuBtn">🏠 Main Menu</button></div></div>
+
+    <!-- Level Complete -->
+    <div class="game-overlay hidden" id="levelCompleteOverlay"><div class="overlay-content level-complete-content"><h2>✅ Level Complete!</h2><div class="level-stats"><div class="level-stat"><span>Score</span><strong id="lcScore">0</strong></div><div class="level-stat"><span>Accuracy</span><strong id="lcAccuracy">0%</strong></div><div class="level-stat"><span>Time Bonus</span><strong id="lcBonus">+0</strong></div></div><button class="btn btn-primary btn-lg" id="nextLevelBtn">▶ Next Level</button></div></div>
+
+    <!-- Game Over -->
+    <div class="game-overlay hidden" id="gameOverOverlay"><div class="overlay-content"><h2>⏰ Time's Up!</h2><div class="level-stats"><div class="level-stat"><span>Score</span><strong id="goScore">0</strong></div><div class="level-stat"><span>Accuracy</span><strong id="goAccuracy">0%</strong></div></div><button class="btn btn-primary btn-lg" id="retryBtn">🔄 Try Again</button><button class="btn btn-outline btn-lg" id="goToMenuBtn">🏠 Main Menu</button></div></div>
+
+    <!-- Victory -->
+    <div class="game-overlay hidden" id="victoryOverlay"><div class="overlay-content victory-content"><h2>🏆 Congratulations!</h2><div class="level-stats"><div class="level-stat"><span>Score</span><strong id="victoryScore">0</strong></div><div class="level-stat"><span>Accuracy</span><strong id="victoryAccuracy">0%</strong></div></div><div class="victory-name-input"><label for="playerNameInput">Enter your name:</label><input type="text" id="playerNameInput" placeholder="Your Name" maxlength="20"><button class="btn btn-primary btn-lg" id="saveScoreBtn">💾 Save Score</button></div><button class="btn btn-outline btn-lg" id="playAgainBtn">🔄 Play Again</button></div></div>
+  </main>
+
+  <footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><span class="footer-logo"><img src="images/vita-logo.png" alt="" style="width:40px;height:40px;vertical-align:middle;margin-right:6px">Qumështorja <strong>Vita</strong></span><p>Pure quality dairy products from the heart of Kosovo.</p><div class="footer-social"><a href="https://facebook.com/qumshtorjavita" target="_blank"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://instagram.com/qumshtorjavita" target="_blank"><svg width="18" height="18" viewBox="0 0 24 24" fill="#E1306C"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a><a href="#" target="_blank"><svg width="18" height="18" viewBox="0 0 24 24" fill="#000"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div></div><div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="products.html">Products</a></li><li><a href="recipes.html">Recipes</a></li></ul></div><div class="footer-links"><h4>More</h4><ul><li><a href="game.html">Play Game</a></li><li><a href="leaderboard.html">Leaderboard</a></li><li><a href="contact.html">Contact</a></li></ul></div><div class="footer-contact"><h4>Contact</h4><p>📞 +383 39 450552</p><p>📧 info@qumeshtorjavita.com</p><p>📍 Rudina Nr. 91, 31000 / Istog, Kosovë</p></div></div><div class="footer-bottom"><p>&copy; 2026 Qumështorja Vita. All rights reserved.</p></div></div></footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/leaderboard.js"></script>
+  <script src="js/i18n.js"></script>
+</body>
+</html>

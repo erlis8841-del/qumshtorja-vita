@@ -43,14 +43,71 @@ const PRODUCTS = [
 
 
 /* ============================================================
-   FEATURED PRODUCTS (Home page)
+   FEATURED PRODUCTS (Home page — Carousel)
    ============================================================ */
+let carouselIndex = 0, carouselTimer;
+
 function renderFeaturedProducts() {
-  const container = document.getElementById('featuredProducts');
-  if (!container) return;
+  const track = document.getElementById('carouselTrack');
+  const dots = document.getElementById('carouselDots');
+  if (!track) return;
 
   const featured = PRODUCTS.filter(p => p.featured);
-  container.innerHTML = featured.map(p => createProductCard(p)).join('');
+  // Clone first 3 for seamless loop
+  const cards = [...featured, ...featured.slice(0, 3)];
+  track.innerHTML = cards.map(p => createProductCard(p)).join('');
+  dots.innerHTML = featured.map((_, i) => `<button class="carousel-dot${i===0?' active':''}" onclick="goToSlide(${i})"></button>`).join('');
+  carouselIndex = 0;
+  updateCarousel();
+  startAutoSlide();
+}
+
+function slideCarousel(dir) {
+  const track = document.getElementById('carouselTrack');
+  if (!track) return;
+  const total = PRODUCTS.filter(p => p.featured).length;
+  carouselIndex = (carouselIndex + dir + total) % total;
+  updateCarousel();
+  startAutoSlide();
+}
+
+function goToSlide(i) {
+  carouselIndex = i;
+  updateCarousel();
+  startAutoSlide();
+}
+
+function updateCarousel() {
+  const track = document.getElementById('carouselTrack');
+  const dots = document.querySelectorAll('.carousel-dot');
+  if (!track) return;
+  const total = PRODUCTS.filter(p => p.featured).length;
+  const card = track.querySelector('.product-card');
+  const w = card ? card.offsetWidth + 24 : 300;
+
+  if (carouselIndex >= total) {
+    track.style.transition = 'none';
+    carouselIndex = 0;
+    track.style.transform = `translateX(0px)`;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        track.style.transition = 'transform 0.5s ease';
+        carouselIndex = 1;
+        track.style.transform = `translateX(-${w}px)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === 0));
+      });
+    });
+    return;
+  }
+
+  track.style.transform = `translateX(-${carouselIndex * w}px)`;
+  const realIdx = carouselIndex % total;
+  dots.forEach((d, i) => d.classList.toggle('active', i === realIdx));
+}
+
+function startAutoSlide() {
+  clearInterval(carouselTimer);
+  carouselTimer = setInterval(() => slideCarousel(1), 3500);
 }
 
 /* ============================================================

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vita Factory — First-Person Dairy Sim</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;overflow:hidden;font-family:Arial,sans-serif}
+canvas{display:block}
+#hud{position:fixed;top:0;left:0;right:0;padding:10px 20px;color:#fff;z-index:10;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+#task{background:rgba(0,0,0,0.7);padding:8px 16px;border-radius:6px;font-size:14px;border-left:3px solid #4CAF50}
+#timer{background:rgba(0,0,0,0.7);padding:8px 16px;border-radius:6px;font-size:20px;font-weight:700;font-family:monospace}
+#prompt{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,0.95);color:#111;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;z-index:10;pointer-events:none;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.7}}
+#crosshair{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:6px;height:6px;background:#fff;border-radius:50%;z-index:10;pointer-events:none}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-align:center}
+#overlay h1{font-size:3rem;margin-bottom:10px;color:#4CAF50;text-shadow:0 0 30px rgba(76,175,80,0.5)}
+#overlay p{font-size:1.2rem;margin-bottom:20px;opacity:0.8}
+#overlay button{background:#4CAF50;color:#fff;border:none;padding:12px 30px;font-size:1.2rem;border-radius:8px;cursor:pointer;transition:all 0.2s}
+#overlay button:hover{background:#388E3C;transform:scale(1.05)}
+#flicker{position:fixed;inset:0;background:#000;z-index:50;pointer-events:none;opacity:0;transition:opacity 0.1s}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud"><div id="task">🎯 Walk to the milk tank</div><div id="timer">0:00</div></div>
+<div id="prompt" class="hidden"></div>
+<div id="crosshair"></div>
+<div id="flicker"></div>
+
+<div id="overlay">
+  <h1>🏭 Vita Quality Control</h1>
+  <p>First-Person Dairy Factory Simulator</p>
+  <p style="font-size:0.9rem;max-width:400px">Inspect, clean, fill, and ship a milk bottle.<br>Watch for anything... unusual.</p>
+  <p style="font-size:0.8rem;opacity:0.5">WASD = Move | Mouse = Look | Click = Interact | E = Pick/Drop</p>
+  <button onclick="startGame()">▶ Start Shift</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Audio
+const AC = new (window.AudioContext||window.webkitAudioContext)();
+function beep(f,d,t){const o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.15,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}
+function noise(d){const b=AC.createBufferSource(),bf=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),d=bf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*0.3;b.buffer=bf;b.connect(AC.destination);b.start()}
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1a1a2e);
+scene.fog = new THREE.Fog(0x1a1a2e, 5, 30);
+
+const camera = new THREE.PerspectiveCamera(70, innerWidth/innerHeight, 0.1, 50);
+camera.position.set(0, 1.6, 8);
+const renderer = new THREE.WebGLRenderer({canvas:document.getElementById('game')});
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+window.addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()});
+
+// Lights
+const ambient = new THREE.AmbientLight(0x404060, 0.8);
+scene.add(ambient);
+const dir = new THREE.DirectionalLight(0xffeedd, 1.5);
+dir.position.set(5,10,5);
+dir.castShadow = true;
+dir.shadow.mapSize.set(512,512);
+scene.add(dir);
+const point1 = new THREE.PointLight(0xffffff, 0.5, 10);
+point1.position.set(2,3,2);
+scene.add(point1);
+const point2 = new THREE.PointLight(0xffffff, 0.5, 10);
+point2.position.set(-3,3,-2);
+scene.add(point2);
+
+// Floor
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(20,20),
+  new THREE.MeshStandardMaterial({color:0x3a3a4a,roughness:0.8})
+);
+floor.rotation.x = -Math.PI/2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+// Grid lines
+const grid = new THREE.GridHelper(20,20,0x555566,0x333344);
+scene.add(grid);
+
+// Walls
+function wall(x,y,z,w,h,c){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({color:c||0x5a5a6a,roughness:0.9}));m.position.set(x,y,z);m.receiveShadow=true;return m}
+scene.add(wall(0,2.5,-4,20,5,0x6a6a7a));
+scene.add(wall(-6,2.5,0,12,5,0x5a5a6a));
+scene.add(wall(8,2.5,0,4,5,0x5a5a6a));
+scene.add(wall(0,2.5,6,20,5,0x5a5a6a));
+
+// Conveyor belt
+const beltGeom = new THREE.BoxGeometry(3,0.2,0.8);
+const beltMat = new THREE.MeshStandardMaterial({color:0x444455,metalness:0.6,roughness:0.4});
+const belt = new THREE.Mesh(beltGeom, beltMat);
+belt.position.set(5,0.7,-2);
+belt.castShadow = true;
+scene.add(belt);
+// Belt rollers
+for(let i=-1;i<=1;i+=0.5){
+  const r = new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,0.9,8), new THREE.MeshStandardMaterial({color:0x888899,metalness:0.8}));
+  r.position.set(5+i,0.6,-2);
+  r.rotation.x=Math.PI/2;
+  scene.add(r);
+}
+
+// Milk tank (Task 1)
+const tankGeom = new THREE.CylinderGeometry(0.5,0.5,1.5,16);
+const tankMat = new THREE.MeshStandardMaterial({color:0xccccdd,metalness:0.8,roughness:0.3});
+const tank = new THREE.Mesh(tankGeom, tankMat);
+tank.position.set(-3,0.8,0);
+tank.castShadow = true;
+scene.add(tank);
+const tankLabel = new THREE.Mesh(new THREE.PlaneGeometry(0.4,0.3),new THREE.MeshBasicMaterial({color:0x4488ff}));
+tankLabel.position.set(-3,1.2,0.51);
+scene.add(tankLabel);
+
+// Milk containers on tank
+const containers = [];
+for(let i=0;i<3;i++){
+  const c = new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.1,0.3,8),new THREE.MeshStandardMaterial({color:0xffffff}));
+  c.position.set(-3+(i-1)*0.25,1.7,0);
+  c.castShadow = true;
+  c.userData={milk:true,color:'white'};
+  scene.add(c);
+  containers.push(c);
+}
+// One bad container
+containers[2].material.color.set(0x448833);
+containers[2].userData.color='green';
+
+// Cleaning machine (Task 2)
+const cleanGeom = new THREE.BoxGeometry(1,1.2,0.8);
+const clean = new THREE.Mesh(cleanGeom, new THREE.MeshStandardMaterial({color:0x667788,metalness:0.7}));
+clean.position.set(-1,0.7,-3);
+clean.castShadow = true;
+scene.add(clean);
+const cleanLight = new THREE.Mesh(new THREE.SphereGeometry(0.1),new THREE.MeshBasicMaterial({color:0x00ff00}));
+cleanLight.position.set(-1,1.4,-3);
+cleanLight.visible = false;
+scene.add(cleanLight);
+
+// Empty bottles
+const bottles = [];
+for(let i=0;i<2;i++){
+  const b = new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.12,0.35,8),new THREE.MeshStandardMaterial({color:0xcccccc,transparent:true,opacity:0.5}));
+  b.position.set(-0.5+i*0.6,0.35,-3.5);
+  b.castShadow = true;
+  scene.add(b);
+  bottles.push(b);
+}
+
+// Filling machine (Task 3)
+const fillGeom = new THREE.BoxGeometry(0.7,1.5,0.6);
+const filler = new THREE.Mesh(fillGeom, new THREE.MeshStandardMaterial({color:0x887755,metalness:0.6}));
+filler.position.set(2,0.9,0);
+filler.castShadow = true;
+scene.add(filler);
+const fillNozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.3,8),new THREE.MeshStandardMaterial({color:0x999999,metalness:0.9}));
+fillNozzle.position.set(2,1.8,0);
+scene.add(fillNozzle);
+const fillButton = new THREE.Mesh(new THREE.SphereGeometry(0.1),new THREE.MeshStandardMaterial({color:0xff0000,emissive:0x330000}));
+fillButton.position.set(2.4,1.2,0);
+scene.add(fillButton);
+
+// Inspection table (Task 4)
+const tableGeom = new THREE.BoxGeometry(1.5,0.8,0.8);
+const table = new THREE.Mesh(tableGeom, new THREE.MeshStandardMaterial({color:0x8B7355}));
+table.position.set(3.5,0.4,3);
+table.castShadow = true;
+scene.add(table);
+
+// Reject bin
+const binGeom = new THREE.CylinderGeometry(0.3,0.25,0.6,8);
+const bin = new THREE.Mesh(binGeom, new THREE.MeshStandardMaterial({color:0xcc3333}));
+bin.position.set(4,0.35,3);
+scene.add(bin);
+
+// Packaging area (Task 5)
+const boxGeom = new THREE.BoxGeometry(0.6,0.6,0.6);
+const box = new THREE.Mesh(boxGeom, new THREE.MeshStandardMaterial({color:0xC4A46C}));
+box.position.set(5,0.35,3);
+box.castShadow = true;
+scene.add(box);
+
+// Send button
+const sendBtn = new THREE.Mesh(new THREE.BoxGeometry(0.2,0.15,0.1),new THREE.MeshStandardMaterial({color:0x00ff00,emissive:0x003300}));
+sendBtn.position.set(5.5,1.1,-2);
+scene.add(sendBtn);
+
+// Held item
+let heldItem = null;
+const handHolder = new THREE.Group();
+camera.add(handHolder);
+handHolder.position.set(0.3,-0.2,-0.5);
+scene.add(camera);
+
+// Game state
+let gameStarted = false, gameOver = false, elapsed = 0;
+let taskNum = 0, taskProgress = {};
+const tasks = [
+  'Walk to the milk tank and grab a white container',
+  'Take an empty bottle to the cleaning machine',
+  'Place bottle under filler and press Fill',
+  'Inspect the filled bottle on the table',
+  'Put the bottle in the shipping box',
+  'Carry the box to the conveyor and press Send'
+];
+
+// Controls
+const keys = {};
+document.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='e')interact()});
+document.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
+let yaw=0,pitch=0;
+document.addEventListener('mousemove',e=>{
+  if(!gameStarted||gameOver)return;
+  yaw-=e.movementX*0.002;
+  pitch-=e.movementY*0.002;
+  pitch=Math.max(-1.2,Math.min(0.8,pitch));
+});
+document.addEventListener('click',()=>{
+  if(!gameStarted||gameOver)return;
+  if(document.pointerLockElement)interact();
+});
+renderer.domElement.addEventListener('click',()=>{
+  if(gameStarted&&!gameOver)renderer.domElement.requestPointerLock();
+});
+
+// Player position
+let px=0,pz=6;
+
+function interact(){
+  if(!gameStarted||gameOver)return;
+  beep(800,0.1);
+
+  const dist = (x,z) => Math.sqrt((px-x)**2+(pz-z)**2);
+
+  if(heldItem){
+    // Drop held item based on task
+    if(taskNum===0 && dist(-3,0)<1.5){
+      // Dropping milk container - check color  
+      if(heldItem.userData.color==='white'){
+        taskProgress={};taskNum=1;
+        updateTask();
+        beep(1000,0.15);
+      }else{
+        heldItem.position.set(4,0.4,3);
+        scene.add(heldItem);
+        heldItem=null;
+        beep(200,0.3,'square');
+      }
+    }
+    else if(taskNum===1 && dist(-1,-3)<1.5){
+      heldItem.position.set(-1,0.7,-3);
+      scene.add(heldItem);
+      heldItem=null;
+      cleanLight.visible=true;
+      setTimeout(()=>{cleanLight.visible=false;taskNum=2;updateTask();beep(1200,0.2)},2000);
+      beep(600,0.5);
+    }
+    else if(taskNum===3 && dist(3.5,3)<1.5){
+      heldItem.position.set(3.5,1,3);
+      scene.add(heldItem);
+      heldItem=null;
+      taskNum=4;updateTask();
+    }
+    else if(taskNum===4 && dist(5,3)<1.5){
+      heldItem.position.set(5,0.4,3);
+      scene.add(heldItem);
+      heldItem=null;
+      taskNum=5;updateTask();
+    }
+    else if(taskNum===5 && dist(5,-2)<1.5){
+      heldItem.position.set(5,0.9,-2);
+      scene.add(heldItem);
+      heldItem=null;
+      taskNum=6;updateTask();
+    }
+    return;
+  }
+
+  // Task 0: Pick up milk container
+  if(taskNum===0 && dist(-3,0)<1.5){
+    const mc = containers.find(c=>c.parent===scene);
+    if(mc){
+      scene.remove(mc);
+      handHolder.add(mc);
+      mc.position.set(0,0,0);
+      heldItem=mc;
+      beep(440,0.2);
+    }
+  }
+  // Task 1: Pick up empty bottle
+  else if(taskNum===1 && dist(-0.5,-3.5)<2){
+    const b = bottles.find(b=>b.parent===scene);
+    if(b){
+      scene.remove(b);
+      handHolder.add(b);
+      b.position.set(0,0,0);
+      heldItem=b;
+      beep(550,0.2);
+    }
+  }
+  // Task 2: Press Fill button
+  else if(taskNum===2 && dist(2,0)<2){
+    heldItem = new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.12,0.35,8),new THREE.MeshStandardMaterial({color:0xffffff}));
+    heldItem.userData={filled:true};
+    handHolder.add(heldItem);
+    heldItem.position.set(0,0,0);
+    fillButton.material.color.set(0x00ff00);
+    taskNum=3;updateTask();
+    beep(800,0.3);
+    beep(1200,0.3);
+  }
+  // Task 3-5: Pick up from table/box
+  else if(taskNum===3 && dist(3.5,3)<1.5){
+    handHolder.add(heldItem);heldItem=null;
+    const item = scene.children.find(c=>c.position.distanceTo(new THREE.Vector3(3.5,1,3))<0.3);
+    if(item){scene.remove(item);handHolder.add(item);heldItem=item}
+  }
+  else if(taskNum===4 && dist(5,3)<1.5){
+    handHolder.add(heldItem);heldItem=null;
+    const item = scene.children.find(c=>c.position.distanceTo(new THREE.Vector3(5,0.4,3))<0.3);
+    if(item){scene.remove(item);handHolder.add(item);heldItem=item}
+  }
+  // Task 5: Pick up box from belt
+  else if(taskNum===5 && dist(5,-2)<1.5){
+    const item = scene.children.find(c=>c.position.distanceTo(new THREE.Vector3(5,0.9,-2))<0.3);
+    if(item){scene.remove(item);handHolder.add(item);heldItem=item}
+  }
+  // Task 6: Press Send
+  else if(taskNum===6 && dist(5.5,-2)<2){
+    endGame();
+  }
+}
+
+function updateTask(){
+  document.getElementById('task').innerHTML = '🎯 '+tasks[taskNum]||'';
+  const prompt = document.getElementById('prompt');
+  prompt.classList.remove('hidden');
+  if(taskNum>=6)prompt.classList.add('hidden');
+}
+
+function endGame(){
+  gameOver=true;
+  document.exitPointerLock();
+  const flicker=document.getElementById('flicker');
+  document.getElementById('prompt').classList.add('hidden');
+  document.getElementById('crosshair').classList.add('hidden');
+
+  // Horror flicker sequence
+  let count=0;
+  const int=setInterval(()=>{
+    flicker.style.opacity=count%2?1:0;
+    count++;
+    if(count>8){
+      clearInterval(int);
+      flicker.style.opacity=1;
+      noise(0.5);
+      setTimeout(()=>{
+        flicker.style.opacity=0;
+        document.getElementById('hud').innerHTML='<div style="text-align:center;width:100%;font-size:2rem;color:#ff4444;text-shadow:0 0 20px red">Shift Complete.</div>';
+        setTimeout(()=>{
+          document.getElementById('overlay').innerHTML=`
+            <h1 style="color:#ff4444">🔴 Shift Complete</h1>
+            <p>Time: ${Math.floor(elapsed)}s</p>
+            <p style="opacity:0.6">Something followed you home.</p>
+            <p style="font-size:0.8rem">Thanks for Playing</p>
+            <button onclick="location.reload()">🔄 Restart</button>
+          `;
+          document.getElementById('overlay').classList.remove('hidden');
+          beep(100,0.5,'square');
+        },1500);
+      },500);
+    }
+  },200);
+}
+
+function startGame(){
+  AC.resume();
+  document.getElementById('overlay').classList.add('hidden');
+  gameStarted=true;
+  elapsed=0;
+  taskNum=0;
+  updateTask();
+  renderer.domElement.requestPointerLock();
+  beep(600,0.2);
+  beep(800,0.2);
+  beep(1000,0.3);
+}
+
+function updateTimer(dt){
+  if(!gameStarted||gameOver)return;
+  elapsed+=dt;
+  const m=Math.floor(elapsed/60),s=Math.floor(elapsed%60);
+  document.getElementById('timer').textContent=m+':'+String(s).padStart(2,'0');
+}
+
+// Game loop
+let lastTime=0;
+function animate(time){
+  requestAnimationFrame(animate);
+  const dt=Math.min((time-lastTime)/1000,0.1);
+  lastTime=time;
+  updateTimer(dt);
+
+  if(gameStarted&&!gameOver){
+    // Movement
+    const speed=3*dt;
+    const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)).normalize();
+    const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw)).normalize();
+    if(keys['w']){px+=forward.x*speed;pz+=forward.z*speed}
+    if(keys['s']){px-=forward.x*speed;pz-=forward.z*speed}
+    if(keys['a']){px-=right.x*speed;pz-=right.z*speed}
+    if(keys['d']){px+=right.x*speed;pz+=right.z*speed}
+    // Clamp
+    px=Math.max(-5,Math.min(7,px));
+    pz=Math.max(-4.5,Math.min(5.5,pz));
+
+    camera.position.set(px,1.6,pz);
+    camera.rotation.order='YXZ';
+    camera.rotation.y=yaw;
+    camera.rotation.x=pitch;
+
+    // Show prompt when near interactable
+    const prompt=document.getElementById('prompt');
+    const nearTank=Math.sqrt((px+3)**2+(pz-0)**2)<1.5;
+    const nearClean=Math.sqrt((px+1)**2+(pz+3)**2)<1.5;
+    const nearFill=Math.sqrt((px-2)**2+(pz-0)**2)<2;
+    const nearTable=Math.sqrt((px-3.5)**2+(pz-3)**2)<1.5;
+    const nearBox=Math.sqrt((px-5)**2+(pz-3)**2)<1.5;
+    const nearBelt=Math.sqrt((px-5)**2+(pz+2)**2)<1.5;
+    const nearSend=Math.sqrt((px-5.5)**2+(pz+2)**2)<2;
+
+    let showPrompt=false;
+    if(taskNum===0&&nearTank)showPrompt=true;
+    else if(taskNum===1&&nearClean)showPrompt=true;
+    else if(taskNum===2&&nearFill)showPrompt=true;
+    else if(taskNum===3&&nearTable)showPrompt=true;
+    else if(taskNum===4&&nearBox)showPrompt=true;
+    else if(taskNum===5&&nearBelt)showPrompt=true;
+    else if(taskNum===6&&nearSend)showPrompt=true;
+
+    if(showPrompt)prompt.classList.remove('hidden');
+    else if(taskNum<6)prompt.classList.add('hidden');
+
+    // Reject bin proximity for bad milk (task 0)
+    const nearBin=Math.sqrt((px-4)**2+(pz-3)**2)<1.5;
+    if(taskNum===0&&nearBin&&heldItem&&heldItem.userData.color!=='white'){
+      prompt.classList.remove('hidden');
+      prompt.textContent='🗑️ [Click] Throw away bad milk';
+    }
+  }
+
+  renderer.render(scene,camera);
+}
+animate(0);
+</script>
+</body>
+</html>

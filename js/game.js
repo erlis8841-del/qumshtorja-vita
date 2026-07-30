@@ -365,7 +365,10 @@ const Renderer = {
   canvas: null, ctx: null, camX: 0, floatingTexts: [], sparkles: [],
 
   init(c) { this.canvas=c; this.ctx=c.getContext('2d'); MiniGame.init(c); },
-  resize() { const p=this.canvas.parentElement,w=Math.min(p.clientWidth,1100); this.canvas.width=w; this.canvas.height=Math.floor(w*0.5625); },
+  resize() {
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight;
+  },
 
   clear() { this.ctx.fillStyle=LEVELS[S.level].bg||'#87CEEB'; this.ctx.fillRect(0,0,this.canvas.width,this.canvas.height); },
 
@@ -498,7 +501,7 @@ const Game = {
     this.updateMenuStats();
   },
 
-  start() { S.reset(); S.level=0; this.startLevel(); this.showScreen('gameScreen'); },
+  start() { S.reset(); S.level=0; this.startLevel(); this.showScreen('gameScreen'); setTimeout(()=>Renderer.resize(),100); },
 
   startLevel() {
     const lvl=LEVELS[S.level]; if(!lvl)return this.victory();
