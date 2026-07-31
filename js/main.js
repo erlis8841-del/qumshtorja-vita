@@ -127,6 +127,7 @@ function renderProductsPage(filter = 'all', page = 1) {
   const pageItems = filtered.slice(start, start + PRODUCTS_PER_PAGE);
 
   container.innerHTML = pageItems.map(p => createProductCard(p)).join('');
+  if (typeof I18N !== 'undefined') I18N.refreshWholePageTranslation();
 
   // Pagination controls — use event delegation on container
   let paginationHTML = '';

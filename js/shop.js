@@ -25,13 +25,14 @@ function renderRewardsShop() {
     const selected = active && active.id === reward.id;
     const affordable = points >= reward.cost;
     return `<article class="reward-card ${selected ? 'selected' : ''}">
-      <span class="reward-percent">${reward.percent}% OFF</span>
+      <span class="reward-percent">${reward.percent}% ${t('shop_save').toUpperCase()}</span>
       <h2>${reward.productName}</h2>
-      <p>Save ${reward.percent}% on this product in your cart.</p>
-      <div class="reward-cost">${reward.cost} points</div>
+      <p>${t('shop_save')} ${reward.percent}% ${t('shop_on_product')}</p>
+      <div class="reward-cost">${reward.cost} ${t('shop_points_suffix')}</div>
       <button class="btn ${selected ? 'btn-outline' : 'btn-primary'}" ${(!affordable || selected) ? 'disabled' : ''} onclick="redeemReward('${reward.id}')">${selected ? t('shop_selected') : affordable ? t('shop_redeem') : `Need ${reward.cost - points} more points`}</button>
     </article>`;
   }).join('');
+  if (typeof I18N !== 'undefined') I18N.refreshWholePageTranslation();
 }
 
 function redeemReward(id) {

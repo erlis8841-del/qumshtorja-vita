@@ -64,6 +64,7 @@ const Cart = {
     // Keep the cart visible so customers always have a clear way to start an order.
     buttons.forEach(btn => { btn.style.display = ''; });
     this.renderModal();
+    this.refreshLanguage();
   },
 
   renderModal() {
@@ -94,6 +95,9 @@ const Cart = {
     `).join('');
     totalEl.textContent = '€' + this.total().toFixed(2);
   },
+
+  // Re-translate cart items after quantities or products change.
+  refreshLanguage() { if (typeof I18N !== 'undefined') I18N.refreshWholePageTranslation(); },
 
   showToast(msg) {
     let toast = document.getElementById('cartToast');

@@ -72,6 +72,7 @@ function renderRecipes() {
         <div class="recipe-vita" style="display:flex;align-items:center;gap:4px"><span style="font-size:0.9rem">🛒</span> <span>${t('rec_uses')} ${r.vita}</span></div>
       </div>
     </div>`}).join('');
+  if (typeof I18N !== 'undefined') I18N.refreshWholePageTranslation();
 
 window.openRecipe = function(i) {
   const r = RECIPES[i];
