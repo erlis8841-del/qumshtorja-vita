@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollAnimations();
   initCounterAnimation();
   initCurrentPage();
+  replaceLegacyLeaderboardLinks();
 });
 
 /** Navbar scroll effect + hamburger menu */
@@ -29,12 +30,14 @@ function initNavbar() {
   if (hamburger && navLinks) {
     hamburger.addEventListener('click', () => {
       navLinks.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', navLinks.classList.contains('open'));
     });
 
     // Close nav when clicking a link
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
       });
     });
 
@@ -42,9 +45,17 @@ function initNavbar() {
     document.addEventListener('click', (e) => {
       if (!navbar.contains(e.target)) {
         navLinks.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
       }
     });
   }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks) {
+      navLinks.classList.remove('open');
+      if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
+    }
+  });
 }
 
 /** Scroll-triggered fade-in animations */
@@ -100,6 +111,14 @@ function initCurrentPage() {
     if (href === path || (path === '' && href === 'index.html')) {
       link.classList.add('active');
     }
+  });
+}
+
+/** Old saved pages may still contain this link; keep all navigation pointing to Rewards Shop. */
+function replaceLegacyLeaderboardLinks() {
+  document.querySelectorAll('a[href="leaderboard.html"]').forEach(link => {
+    link.href = 'shop.html';
+    link.textContent = 'Rewards Shop';
   });
 }
 

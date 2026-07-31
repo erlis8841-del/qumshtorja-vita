@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Redeem your Vita game score for product discounts.">
+  <title>Rewards Shop — Qumështorja Vita</title>
+  <link rel="icon" type="image/png" href="images/vita-logo.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar" role="banner" aria-label="Main navigation" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo"><img src="images/vita-logo.png" alt="Qumështorja Vita" style="width:67px;height:67px;flex-shrink:0"><span class="logo-text">Qumështorja <strong>Vita</strong></span></a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="products.html">Products</a></li><li><a href="recipes.html">Recipes</a></li><li><a href="pixel-game.html" class="nav-cta">🎮 Play Game</a></li><li><a href="shop.html" class="active">Rewards Shop</a></li><li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main>
+    <section class="page-hero shop-hero">
+      <div class="page-hero-content"><span class="section-tag section-tag-light">Play • Earn • Save</span><h1>Rewards Shop</h1><p>Your last game score becomes points you can spend on product discounts.</p></div>
+    </section>
+    <section class="section section-light">
+      <div class="container">
+        <div class="points-card"><span>Your available points</span><strong id="rewardPoints">0</strong><a class="btn btn-white" href="game.html">Play to earn points</a></div>
+        <p class="shop-status" id="shopStatus"></p>
+        <div class="rewards-grid" id="rewardsGrid"></div>
+        <div class="section-cta"><a href="products.html" class="btn btn-primary btn-lg">Shop products →</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container"><div class="footer-bottom" style="border-top:0"><p>© 2026 Qumështorja Vita. All rights reserved.</p></div></div></footer>
+  <script src="js/storage.js"></script><script src="js/ui.js"></script><script src="js/shop.js"></script><script src="js/i18n.js"></script>
+</body>
+</html>

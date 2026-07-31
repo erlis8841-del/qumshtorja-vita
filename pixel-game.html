@@ -94,7 +94,7 @@ function completeLevel(){
   transitioning=true;
   for(let i=0;i<=level;i++)document.getElementById('d'+i).className='level-dot done';
   level++;
-  if(level>=5){state='win';won=true;A.win();fx(W/2,H/2,'#FFD700',30);for(let i=0;i<5;i++)document.getElementById('d'+i).className='level-dot done'}
+  if(level>=5){state='win';won=true;localStorage.setItem('vita_reward_points',String(score));A.win();fx(W/2,H/2,'#FFD700',30);for(let i=0;i<5;i++)document.getElementById('d'+i).className='level-dot done'}
   else{setTimeout(()=>{initLvl();transitioning=false},1500)}
 }
 
@@ -128,7 +128,7 @@ function loop(){
 
   drawBg();
   if(!transitioning){timer-=1/60}
-  if(timer<=0 && !transitioning){won=false;state='win';A.bad();return}
+  if(timer<=0 && !transitioning){won=false;state='win';localStorage.setItem('vita_reward_points',String(score));A.bad();return}
   document.getElementById('timer').textContent=Math.ceil(timer)+'s';
   document.getElementById('score').textContent='Score: '+score;
   if(!transitioning){document.getElementById('lvl').textContent='Level '+(level+1)+': '+['Collect Milk','Clean Bottles','Fill Bottles','Quality Check','Load Truck'][level]}

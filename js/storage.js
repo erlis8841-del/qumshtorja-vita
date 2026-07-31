@@ -12,6 +12,8 @@ const Storage = {
     ACHIEVEMENTS: 'vita_achievements',
     SETTINGS: 'vita_settings',
     PLAYER_NAME: 'vita_player_name',
+    REWARD_POINTS: 'vita_reward_points',
+    ACTIVE_DISCOUNT: 'vita_active_discount',
   },
 
   /** Get all leaderboard entries sorted by score desc */
@@ -92,6 +94,37 @@ const Storage = {
   /** Save player name */
   savePlayerName(name) {
     localStorage.setItem(this.KEYS.PLAYER_NAME, name);
+  },
+
+  /** Game score is also the player's spendable Rewards Shop balance. */
+  getRewardPoints() {
+    return Math.max(0, parseInt(localStorage.getItem(this.KEYS.REWARD_POINTS) || '0', 10) || 0);
+  },
+
+  saveRewardPoints(points) {
+    const safePoints = Math.max(0, Math.floor(Number(points) || 0));
+    localStorage.setItem(this.KEYS.REWARD_POINTS, safePoints.toString());
+    return safePoints;
+  },
+
+  spendRewardPoints(points) {
+    const balance = this.getRewardPoints();
+    if (points > balance) return false;
+    this.saveRewardPoints(balance - points);
+    return true;
+  },
+
+  getActiveDiscount() {
+    try { return JSON.parse(localStorage.getItem(this.KEYS.ACTIVE_DISCOUNT) || 'null'); }
+    catch { return null; }
+  },
+
+  saveActiveDiscount(discount) {
+    localStorage.setItem(this.KEYS.ACTIVE_DISCOUNT, JSON.stringify(discount));
+  },
+
+  clearActiveDiscount() {
+    localStorage.removeItem(this.KEYS.ACTIVE_DISCOUNT);
   },
 
   /** Get settings */

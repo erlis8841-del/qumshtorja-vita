@@ -34,7 +34,7 @@
         <li><a href="products.html" class="active">Products</a></li>
         <li><a href="recipes.html">Recipes</a></li>
         <li><a href="pixel-game.html" class="nav-cta">🎮 Play Game</a></li>
-        <li><a href="leaderboard.html">Leaderboard</a></li>
+        <li><a href="shop.html">Rewards Shop</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
@@ -44,6 +44,7 @@
 
     <div class="page-hero-content">
       <h1>Our Products</h1>
+      <button class="btn btn-primary cart-icon-btn" onclick="Cart.toggle()" aria-label="Open cart">🛒 Cart <span id="cartBadge" style="display:none">0</span></button>
       <p>Fresh, pure, and delicious dairy — made with tradition and care.</p>
     </div>
   </section>
@@ -60,6 +61,10 @@
       <div class="products-page-grid" id="productsPageGrid">
         <!-- Populated by JS -->
       </div>
+      <aside class="product-cart-rail" aria-label="Shopping cart">
+        <p>Ready to order?</p>
+        <button class="btn btn-primary cart-icon-btn" onclick="Cart.toggle()" aria-label="Open cart">🛒 Order Now <span id="cartBadge" style="display:none">0</span></button>
+      </aside>
     </div>
   </section>
 
@@ -98,7 +103,7 @@
           <h4>More</h4>
           <ul>
             <li><a href="pixel-game.html">Play Game</a></li>
-            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="shop.html">Rewards Shop</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
@@ -115,11 +120,17 @@
     </div>
   </footer>
 
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/main.js"></script>
 
-    <div class="cart-footer">
+  <div class="cart-overlay" id="cartModal" onclick="if(event.target===this)Cart.toggle()">
+    <div class="cart-drawer">
+      <div class="cart-header"><h3>🛒 Your Cart</h3><button class="cart-item-remove" onclick="Cart.toggle()" aria-label="Close cart">×</button></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
       <div class="cart-total-row"><strong>Total:</strong> <strong id="cartTotal" style="color:#2d8a4e">€0.00</strong></div>
       <button class="btn btn-primary" onclick="Cart.checkout()" style="width:100%">📦 Place Order</button>
     </div>

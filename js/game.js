@@ -539,7 +539,7 @@ const Game = {
     document.getElementById('levelCompleteOverlay').classList.add('hidden'); this.startLevel(); },
 
   victory() {
-    S.running=false; SFX.win(); Storage.saveBestScore(S.score); Storage.saveBestAccuracy(S.acc);
+    S.running=false; SFX.win(); Storage.saveBestScore(S.score); Storage.saveBestAccuracy(S.acc); Storage.saveRewardPoints(S.score);
     Storage.incrementGamesPlayed(); Storage.unlockAchievement('Delivery Hero');
     document.getElementById('victoryScore').textContent=S.score;
     document.getElementById('victoryAccuracy').textContent=S.acc+'%';
@@ -550,6 +550,7 @@ const Game = {
   gameOver() {
     S.running=false; const missed=this.stations.filter(s=>s.isDefect&&!s.fixed).length;
     for(let i=0;i<missed;i++)S.fail();
+    Storage.saveRewardPoints(S.score);
     document.getElementById('goScore').textContent=S.score;
     document.getElementById('goAccuracy').textContent=S.acc+'%';
     document.getElementById('gameOverOverlay').classList.remove('hidden');
@@ -632,6 +633,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('nextLevelBtn').addEventListener('click',()=>Game.nextLevel());
   document.getElementById('retryBtn').addEventListener('click',()=>Game.restartLevel());
   document.getElementById('goToMenuBtn').addEventListener('click',()=>Game.quit());
-  document.getElementById('saveScoreBtn').addEventListener('click',()=>{const n=document.getElementById('playerNameInput').value.trim()||'Anonymous';Storage.savePlayerName(n);Storage.addScore(n,S.score,S.acc);alert('Score saved!');});
+  document.getElementById('saveScoreBtn').addEventListener('click',()=>{const n=document.getElementById('playerNameInput').value.trim()||'Anonymous';Storage.savePlayerName(n);Storage.addScore(n,S.score,S.acc);if(typeof VitaAPI!=='undefined')VitaAPI.saveScore({name:n,score:S.score,accuracy:S.acc});alert('Score saved!');});
   document.getElementById('playAgainBtn').addEventListener('click',()=>{Game.showScreen('menuScreen');});
 });

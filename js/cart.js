@@ -38,15 +38,31 @@ const Cart = {
 
   total() { return this.get().reduce((s, i) => s + i.qty * (i.price || 0), 0); },
 
+  discount() {
+    const discount = typeof Storage !== 'undefined' ? Storage.getActiveDiscount() : null;
+    return discount && Number(discount.percent) > 0 ? discount : null;
+  },
+
+  totals() {
+    const subtotal = this.total();
+    const discount = this.discount();
+    const eligibleSubtotal = discount && discount.productId
+      ? this.get().filter(item => item.id === discount.productId).reduce((sum, item) => sum + item.qty * (item.price || 0), 0)
+      : subtotal;
+    const savings = discount ? eligibleSubtotal * (discount.percent / 100) : 0;
+    return { subtotal, discount, eligibleSubtotal, savings, total: Math.max(0, subtotal - savings) };
+  },
+
   updateUI() {
-    const badge = document.getElementById('cartBadge');
-    const btn = document.querySelector('.cart-icon-btn');
+    const badges = document.querySelectorAll('#cartBadge');
+    const buttons = document.querySelectorAll('.cart-icon-btn');
     const count = this.count();
-    if (badge) {
+    badges.forEach(badge => {
       badge.textContent = count;
       badge.style.display = count > 0 ? 'flex' : 'none';
-    }
-    if (btn) btn.style.display = count > 0 ? '' : 'none';
+    });
+    // Keep the cart visible so customers always have a clear way to start an order.
+    buttons.forEach(btn => { btn.style.display = ''; });
     this.renderModal();
   },
 
@@ -56,7 +72,8 @@ const Cart = {
     if (!list || !totalEl) return;
     const items = this.get();
     if (items.length === 0) {
-      list.innerHTML = '<p style="text-align:center;color:#999;padding:2rem">Your cart is empty</p>';
+      const emptyLabel = typeof I18N !== 'undefined' ? I18N.t('cart_empty') : 'Your cart is empty';
+      list.innerHTML = `<p style="text-align:center;color:#999;padding:2rem">${emptyLabel}</p>`;
       totalEl.textContent = '€0.00';
       return;
     }
@@ -103,11 +120,11 @@ const Cart = {
   checkout() {
     const items = this.get();
     if (items.length === 0) return;
-    const total = this.total().toFixed(2);
-    this.showCheckoutModal(total);
+    this.showCheckoutModal(this.totals());
   },
 
-  showCheckoutModal(total) {
+  showCheckoutModal(totals) {
+    const total = totals.total.toFixed(2);
     const overlay = document.createElement('div');
     overlay.id = 'checkoutOverlay';
     overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:4000;display:flex;align-items:center;justify-content:center';
@@ -116,6 +133,10 @@ const Cart = {
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
           <h3 style="margin:0;font-size:1.2rem">💳 Payment</h3>
           <strong style="color:#2d8a4e;font-size:1.3rem">€${total}</strong>
+        </div>
+        <div style="background:#f0f7f1;border-radius:8px;padding:10px 12px;margin:-.5rem 0 1rem;font-size:.88rem;color:#275d39">
+          <div style="display:flex;justify-content:space-between"><span>Products</span><span>€${totals.subtotal.toFixed(2)}</span></div>
+          ${totals.discount ? `<div style="display:flex;justify-content:space-between;margin-top:4px"><span>${totals.discount.productName || 'Rewards Shop'} (${totals.discount.percent}% off)</span><strong>-€${totals.savings.toFixed(2)}</strong></div>` : '<div style="margin-top:4px;color:#68756d">No discount selected. Visit the Rewards Shop after playing.</div>'}
         </div>
         <div class="checkout-field">
           <label>Card Number</label>
@@ -201,13 +222,17 @@ const Cart = {
         customer: { name, phone, addr },
         card: cn.slice(-4),
         items: [...items],
-        total: this.total(),
+        subtotal: this.total(),
+        discount: this.discount(),
+        total: this.totals().total,
         date: new Date().toISOString()
       };
       let orders = [];
       try { orders = JSON.parse(localStorage.getItem('vita_orders') || '[]'); } catch {}
       orders.unshift(order);
       localStorage.setItem('vita_orders', JSON.stringify(orders.slice(0, 100)));
+      if (typeof VitaAPI !== 'undefined') VitaAPI.createOrder(order);
+      Storage.clearActiveDiscount();
 
       this.clear();
       document.getElementById('checkoutOverlay').remove();

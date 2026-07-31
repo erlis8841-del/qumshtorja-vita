@@ -15,6 +15,8 @@
 
 /* Tablet Landscape (768-1024) */
 @media (max-width: 1024px) {
+  .product-cart-rail { right: 1rem; width: 170px; }
+  .instructions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { min-height: 60vh; }
   .hero-title { font-size: 2.2rem; }
   .features-grid { grid-template-columns: repeat(2, 1fr); }
@@ -29,6 +31,11 @@
 
 /* Tablet Portrait (640-767) */
 @media (max-width: 768px) {
+  .product-cart-rail { position: fixed; top: auto; right: 1rem; bottom: 1rem; width: auto; padding: .65rem; transform: none; border-radius: var(--radius-full); z-index: 950; }
+  .product-cart-rail p { display: none; }
+  .product-cart-rail .cart-icon-btn { min-height: 44px; width: auto; padding: .5rem 1rem; white-space: nowrap; }
+  .rewards-grid { grid-template-columns: 1fr; }
+  .points-card { margin-top: -2.5rem; flex-direction: column; text-align: center; }
   h1 { font-size: 1.7rem; }
   h2 { font-size: 1.35rem; }
   .hero { min-height: 50vh; }
@@ -67,6 +74,7 @@
 
 /* Mobile (320-479) */
 @media (max-width: 480px) {
+  .instructions-grid { grid-template-columns: 1fr; }
   .hero { min-height: 40vh; }
   .hero-title { font-size: 1.35rem; }
   .hero-badge { font-size: 0.7rem; padding: 0.25rem 0.8rem; }
