@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vita Factory Game — Qumshtorja Vita</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+#game-wrap{display:flex;flex-direction:column;align-items:center;min-height:calc(100vh - 64px);padding-top:80px;background:#0a0a15}
+#g{border:2px solid #444;border-radius:8px;cursor:pointer;box-shadow:0 0 60px rgba(0,0,0,0.6);image-rendering:auto}
+#hud{display:flex;gap:30px;align-items:center;margin-bottom:12px;color:#fff;font-family:monospace;font-size:13px}
+.progress-wrap{display:flex;gap:6px;align-items:center}
+.progress-bar{width:200px;height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#4CAF50,#8BC34A);transition:width 0.4s;border-radius:4px}
+.level-dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);transition:all 0.3s}
+.level-dot.done{background:#4CAF50}
+.level-dot.active{background:#FFD700;box-shadow:0 0 8px rgba(255,215,0,0.5)}
+</style>
+</head>
+<body>
+<div id="game-wrap">
+  <div id="hud">
+    <span id="lvl" style="color:#FFD700">Vita Quality Control</span>
+    <span id="score" style="color:#fff">Score: 0</span>
+    <span id="timer" style="color:#aaa">60s</span>
+    <div class="progress-wrap">
+      <div class="level-dot active" id="d0"></div>
+      <div class="level-dot" id="d1"></div>
+      <div class="level-dot" id="d2"></div>
+      <div class="level-dot" id="d3"></div>
+      <div class="level-dot" id="d4"></div>
+    </div>
+  </div>
+  <canvas id="g"></canvas>
+</div>
+<script src="js/i18n.js"></script>
+<script>
+const C=document.getElementById('g'),X=C.getContext('2d');
+const W=640,H=400;
+C.width=W;C.height=H;
+
+const A={ctx:null,init(){this.ctx=new(window.AudioContext||window.webkitAudioContext)},tone(f,d,v,t){if(!this.ctx)this.init();const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=t||'square';o.frequency.value=f;g.gain.setValueAtTime(v||0.06,this.ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,this.ctx.currentTime+(d||0.1));o.connect(g);g.connect(this.ctx.destination);o.start();o.stop(this.ctx.currentTime+(d||0.1))},moo(){this.tone(160,0.3,0.05,'sawtooth')},click(){this.tone(1000,0.04,0.03)},ok(){this.tone(523,0.08,0.05);setTimeout(()=>this.tone(659,0.08,0.05),0.08)},bad(){this.tone(80,0.3,0.05,'sawtooth')},fill(){this.tone(260,0.12,0.04,'triangle')},win(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>this.tone(f,0.12,0.05),i*0.1))}};
+
+let state='menu',level=0,timer=60,score=0,won=false,frame=0,completed=[],transitioning=false;
+let px=60,py=H-86,tx=60,ty=H-86,walking=false;
+let cows=[],bottles=[],particles=[],truck=null,holding=false,fillAmt=0,levelMsg='',lvlMsgTimer=0;
+
+// Factory background
+function drawBg(){
+  for(let y=20;y<H-90;y+=24)for(let x=0;x<W;x+=44){X.fillStyle='#5a5a65';X.fillRect(x+1,y+1,42,22);X.strokeStyle='#50505a';X.strokeRect(x,y,44,24)}
+  const g=X.createLinearGradient(0,H-80,0,H);
+  g.addColorStop(0,'#6a6a70');g.addColorStop(0.15,'#5e5e68');g.addColorStop(1,'#52525c');
+  X.fillStyle=g;X.fillRect(0,H-80,W,80);
+  X.fillStyle='#707078';X.fillRect(0,H-80,W,2);
+}
+
+function drawPlayer(x,y){
+  X.fillStyle='rgba(0,0,0,0.2)';X.beginPath();X.ellipse(x+16,y+26,9,3,0,0,Math.PI*2);X.fill();
+  X.fillStyle='#4a90d9';X.fillRect(x+6,y+4,20,18);X.fillStyle='#ffdbac';X.fillRect(x+8,y-6,16,14);
+  X.fillStyle='#5a3020';X.fillRect(x+8,y-8,16,6);X.fillStyle='#fff';X.fillRect(x+11,y-3,5,5);X.fillRect(x+19,y-3,5,5);
+  X.fillStyle='#333';X.fillRect(x+13,y-2,3,3);X.fillRect(x+21,y-2,3,3);
+  X.fillStyle='#fff';X.fillRect(x+7,y-10,18,6);X.fillStyle='#2d8a4e';X.fillRect(x+7,y-12,18,4);
+  X.fillStyle='#333';X.fillRect(x+8,y+22,6,8);X.fillRect(x+18,y+22,6,8);
+  X.fillStyle='#ffdbac';X.fillRect(x+2,y+6,6,12);X.fillRect(x+24,y+6,6,12);
+}
+
+function drawCow(x,y,m){X.fillStyle='rgba(0,0,0,0.15)';X.beginPath();X.ellipse(x+20,y+30,17,4,0,0,Math.PI*2);X.fill();X.fillStyle='#f8f8f8';X.fillRect(x+4,y+6,32,24);X.fillStyle='#e8e8e8';X.fillRect(x+4,y+6,32,3);X.fillStyle='#333';X.fillRect(x+28,y-2,12,8);X.fillStyle='#f8f8f8';X.fillRect(x+28,y-4,12,10);X.fillStyle='#e8c';X.fillRect(x+30,y-2,8,4);X.fillStyle='#000';X.fillRect(x+34,y-2,2,2);X.fillStyle='#333';X.fillRect(x+8,y+26,6,10);X.fillRect(x+20,y+26,6,10);X.fillStyle='#f8a0a0';X.fillRect(x+14,y+22,10,8);if(!m){X.fillStyle='#fff';X.fillRect(x+18,y-8,8,10);X.fillStyle='#4a90d9';X.fillRect(x+19,y-7,6,3)}}
+
+function drawBottle(x,y,f,d){X.fillStyle='rgba(0,0,0,0.1)';X.beginPath();X.ellipse(x+10,y+22,7,2,0,0,Math.PI*2);X.fill();X.fillStyle=d?'#c8b898':'#c8e8ff';X.fillRect(x+4,y+2,14,20);X.fillStyle='#a0c8e0';X.fillRect(x+4,y+2,14,4);X.fillStyle='#999';X.fillRect(x+6,y+3,10,1);X.fillStyle='#bbb';X.fillRect(x+8,y-2,6,5);if(f){X.fillStyle='#fff';X.fillRect(x+6,y+6,10,11)}X.fillStyle='rgba(255,255,255,0.2)';X.fillRect(x+5,y+5,3,3)}
+
+function drawTruck(x,y,l){X.fillStyle='#4a90d9';X.fillRect(x,y,60,34);X.fillStyle='#3a7bc8';X.fillRect(x,y,34,34);X.fillStyle='#fff';X.fillRect(x+4,y+4,16,14);X.fillRect(x+40,y+4,16,14);X.fillStyle='#333';X.fillRect(x+20,y+28,14,22);X.fillRect(x+42,y+28,14,22);X.fillStyle='#FFD700';X.fillRect(x+54,y+8,4,8);if(l>0)for(let i=0;i<Math.min(6,l*6);i++)X.fillRect(x+22+i*6,y-5-i*3,5,8)}
+
+function fx(x,y,c,n){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-0.5)*4,vy:-(Math.random()*3+2),life:0.5,c:c||'#fff'})}
+function moveTo(tx2,ty2){tx=tx2;ty=ty2;walking=true}
+
+function initLvl(){
+  cows=[];bottles=[];particles=[];truck=null;holding=false;fillAmt=0;levelMsg='';lvlMsgTimer=0;
+  px=60;py=H-86;tx=60;ty=H-86;walking=false;
+  for(let i=0;i<5;i++)document.getElementById('d'+i).className='level-dot'+(i<level?' done':i===level?' active':'');
+  if(level===0){for(let i=0;i<5;i++)cows.push({x:120+i*100,y:H-115,m:false})}
+  if(level===1){for(let i=0;i<5;i++)bottles.push({x:120+i*100,y:H-115,d:true,c:false})}
+  if(level===2){for(let i=0;i<5;i++)bottles.push({x:120+i*100,y:H-115,f:false,fl:0,tg:0.35+Math.random()*0.45})}
+  if(level===3){for(let i=0;i<4;i++)bottles.push({x:130+i*100,y:H-115,g:i!==1&&i!==3,j:false});bottles.push({x:530,y:H-120,t:true,j:false})}
+  if(level===4){truck={x:250,y:H-210,l:0,cp:6};for(let i=0;i<6;i++)bottles.push({x:80+i*90,y:H-115,ld:false})}
+}
+
+function startGame(){state='playing';level=0;score=0;timer=60;completed=[];initLvl()}
+
+function completeLevel(){
+  completed.push(level);
+  const names=['COLLECT MILK','CLEAN BOTTLES','FILL BOTTLES','QUALITY CHECK','LOAD TRUCK'];
+  levelMsg='LEVEL COMPLETE: '+names[level];
+  lvlMsgTimer=2;
+  transitioning=true;
+  for(let i=0;i<=level;i++)document.getElementById('d'+i).className='level-dot done';
+  level++;
+  if(level>=5){state='win';won=true;A.win();fx(W/2,H/2,'#FFD700',30);for(let i=0;i<5;i++)document.getElementById('d'+i).className='level-dot done'}
+  else{setTimeout(()=>{initLvl();transitioning=false},1500)}
+}
+
+function loop(){
+  requestAnimationFrame(loop);frame++;
+  X.clearRect(0,0,W,H);
+
+  if(state==='menu'){
+    X.fillStyle='#0a0a15';X.fillRect(0,0,W,H);
+    for(let i=0;i<50;i++){X.fillStyle='rgba(255,255,255,'+(0.03+Math.sin(i+frame*0.02)*0.02)+')';X.fillRect(Math.random()*W,Math.random()*H,3,3)}
+    X.fillStyle='#FFD700';X.font='20px monospace';X.textAlign='center';X.fillText('VITA QUALITY CONTROL',W/2,130);
+    X.fillStyle='#aaa';X.font='12px monospace';X.fillText('5 Levels - 60 Seconds',W/2,170);
+    X.fillText('Walk to objects, click to interact',W/2,200);
+    X.fillText('Complete all 5 levels to win!',W/2,225);
+    X.fillStyle='#4CAF50';X.font='15px monospace';X.fillText('[CLICK TO START]',W/2,290);
+    return;
+  }
+  if(state==='win'){
+    X.fillStyle='#0a0a15';X.fillRect(0,0,W,H);
+    const stars=score>=350?3:score>=200?2:score>=80?1:0;
+    X.fillStyle=won?'#FFD700':'#f44';X.font='18px monospace';X.textAlign='center';
+    X.fillText(won?'FACTORY COMPLETE!':'TIME IS UP!',W/2,120);
+    X.fillStyle='#fff';X.font='14px monospace';X.fillText('Score: '+score,W/2,165);
+    X.font='26px monospace';X.fillStyle='#FFD700';X.fillText('★'.repeat(stars)+'☆'.repeat(3-stars),W/2,210);
+    X.fillStyle='#4CAF50';X.font='12px monospace';X.fillText('[CLICK TO RETRY]',W/2,280);
+    particles.forEach(p=>{p.life-=0.02;p.x+=p.vx;p.y+=p.vy;X.fillStyle=p.c;X.beginPath();X.arc(p.x,p.y,2,0,Math.PI*2);X.fill()});
+    particles=particles.filter(p=>p.life>0);
+    if(frame%15===0&&won)fx(Math.random()*W,Math.random()*H,['#FFD700','#4CAF50','#2196F3'][Math.random()*3|0],1);
+    return;
+  }
+
+  drawBg();
+  if(!transitioning){timer-=1/60}
+  if(timer<=0 && !transitioning){won=false;state='win';A.bad();return}
+  document.getElementById('timer').textContent=Math.ceil(timer)+'s';
+  document.getElementById('score').textContent='Score: '+score;
+  if(!transitioning){document.getElementById('lvl').textContent='Level '+(level+1)+': '+['Collect Milk','Clean Bottles','Fill Bottles','Quality Check','Load Truck'][level]}
+
+  if(walking){const dx=tx-px,dy=ty-py,dist=Math.sqrt(dx*dx+dy*dy);if(dist<3){px=tx;py=ty;walking=false}else{px+=dx/dist*3;py+=dy/dist*3}}
+  drawPlayer(px,py);
+
+  if(!transitioning){
+  if(level===0){cows.forEach(c=>{drawCow(c.x,c.y,c.m);if(c.m){X.fillStyle='#4f4';X.font='10px monospace';X.textAlign='center';X.fillText('OK',c.x+20,c.y-10)}});if(cows.every(c=>c.m)){completeLevel();return}}
+  if(level===1){bottles.forEach(b=>{drawBottle(b.x,b.y,false,b.d&&!b.c);if(b.c){X.fillStyle='#4f4';X.font='10px monospace';X.textAlign='center';X.fillText('OK',b.x+10,b.y-6)}});if(bottles.every(b=>b.c)){completeLevel();return}}
+  if(level===2){bottles.forEach(b=>{drawBottle(b.x,b.y,b.f,false);if(b.f){X.fillStyle='#4f4';X.font='10px monospace';X.textAlign='center';X.fillText('OK',b.x+10,b.y-6)}if(!b.f&&holding){const dx=px+16-b.x-10,dy=py+10-b.y-10;if(Math.sqrt(dx*dx+dy*dy)<60){b.fl=Math.min(1,b.fl+0.03);if(b.fl>=b.tg){b.f=true;score+=10;A.ok();fx(b.x+10,b.y,'#4f4',3)}}}});if(bottles.every(b=>b.f)){completeLevel();return}}
+  if(level===3){bottles.forEach(b=>{if(b.t){X.fillStyle='#555';X.fillRect(b.x,b.y,40,30);X.fillStyle='#444';X.fillRect(b.x+2,b.y+2,36,26);X.fillStyle='#fff';X.font='9px monospace';X.textAlign='center';X.fillText('TRASH',b.x+20,b.y+17)}else{drawBottle(b.x,b.y,true,false);if(b.j){X.fillStyle=b.g?'#4f4':'#f44';X.font='10px monospace';X.textAlign='center';X.fillText(b.g?'OK':'NO',b.x+10,b.y-6)}}});const bs=bottles.filter(b=>!b.t);if(bs.every(b=>b.j)){completeLevel();return}}
+  if(level===4){if(truck)drawTruck(truck.x,truck.y,truck.l/truck.cp);bottles.forEach(b=>{if(!b.ld)drawBottle(b.x,b.y,true,false)});X.fillStyle='#fff';X.font='10px monospace';X.textAlign='center';X.fillText('TRUCK: '+truck.l+'/'+truck.cp,W/2,H-28);if(truck.l>=truck.cp){completeLevel();return}}
+  }
+
+  particles.forEach(p=>{p.life-=0.02;p.x+=p.vx;p.y+=p.vy;X.fillStyle=p.c;X.beginPath();X.arc(p.x,p.y,2,0,Math.PI*2);X.fill()});
+  particles=particles.filter(p=>p.life>0);
+
+  // Level complete message
+  if(lvlMsgTimer>0){lvlMsgTimer-=1/60;X.fillStyle='rgba(0,0,0,0.7)';X.fillRect(0,H/2-30,W,60);X.fillStyle='#FFD700';X.font='16px monospace';X.textAlign='center';X.fillText(levelMsg,W/2,H/2+6)}
+
+  X.fillStyle='rgba(0,0,0,0.55)';X.fillRect(0,H-18,W,18);
+  X.fillStyle='#aaa';X.font='10px monospace';X.textAlign='center';
+  X.fillText(['Walk to cows - click to milk','Walk to bottles - click to clean','Hold click near bottle to fill','Click bottle: keep / TRASH: throw','Click bottles to load'][level],W/2,H-5);
+}
+
+C.addEventListener('click',e=>{
+  if(state==='menu'){startGame();return}
+  if(state==='win'){state='menu';level=0;return}
+  if(transitioning)return;
+  A.click();
+  const r=C.getBoundingClientRect(),sx=W/r.width,sy=H/r.height;
+  const mx=(e.clientX-r.left)*sx,my=(e.clientY-r.top)*sy;
+  if(!walking){moveTo(mx-16,my-13)}
+  if(level===0){cows.forEach(c=>{if(!c.m&&mx>c.x&&mx<c.x+40&&my>c.y-10&&my<c.y+36){moveTo(c.x+20,c.y);setTimeout(()=>{c.m=true;score+=10;A.moo();fx(c.x+20,c.y,'#fff',5)},400)}})}
+  if(level===1){bottles.forEach(b=>{if(!b.c&&b.d&&mx>b.x&&mx<b.x+22&&my>b.y&&my<b.y+24){moveTo(b.x+10,b.y-30);setTimeout(()=>{b.c=true;b.d=false;score+=10;A.ok();fx(b.x+10,b.y,'#4f4',3)},400)}})}
+  if(level===3){bottles.forEach(b=>{if(b.t&&!b.j&&mx>b.x&&mx<b.x+40&&my>b.y&&my<b.y+30){moveTo(b.x+20,b.y-20)}else if(!b.t&&!b.j&&mx>b.x&&mx<b.x+22&&my>b.y&&my<b.y+24){moveTo(b.x+10,b.y-20);setTimeout(()=>{b.j=true;if(b.g){score+=15;A.ok()}else{score+=5;A.bad()}fx(b.x+10,b.y,b.g?'#4f4':'#f44',3)},400)}})}
+  if(level===4){bottles.forEach(b=>{if(!b.ld&&mx>b.x&&mx<b.x+22&&my>b.y&&my<b.y+24){moveTo(b.x+10,b.y-20);setTimeout(()=>{b.ld=true;truck.l++;score+=15;A.ok();fx(b.x+10,b.y,'#4f4',3)},500)}})}
+});
+let fi=null;C.addEventListener('mousedown',e=>{if(state==='playing'&&level===2){holding=true;A.fill()}});C.addEventListener('mouseup',()=>{holding=false});
+
+initLvl();requestAnimationFrame(loop);
+</script>
+</body>
+</html>

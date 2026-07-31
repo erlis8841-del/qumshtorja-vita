@@ -1,15 +1,25 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  
+  <!-- SEO / Open Graph -->
+  <meta name="description" content="Qumështorja Vita — Pure quality dairy products from Kosovo. Fresh milk, yogurt, cheese, and cream since 2003.">
+  <meta property="og:title" content="Qumështorja Vita — Fresh Dairy, Pure Quality">
+  <meta property="og:description" content="Pure quality dairy products from the heart of Kosovo. Discover our fresh milk, yogurt, cheese, cream and more.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/vita-logo.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Leaderboard — Qumështorja Vita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="icon" type="image/png" href="images/vita-logo.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
-  <nav class="navbar" id="navbar">
+  <nav class="navbar" role="banner" aria-label="Main navigation" id="navbar">
     <div class="nav-container">
       <a href="index.html" class="nav-logo">
         <img src="images/vita-logo.png" alt="Qumështorja Vita" style="width:67px;height:67px;flex-shrink:0">
@@ -21,14 +31,15 @@
         <li><a href="about.html">About</a></li>
         <li><a href="products.html">Products</a></li>
         <li><a href="recipes.html">Recipes</a></li>
-        <li><a href="game.html" class="nav-cta">🎮 Play Game</a></li>
+        <li><a href="pixel-game.html" class="nav-cta">🎮 Play Game</a></li>
         <li><a href="leaderboard.html" class="active">Leaderboard</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
   </nav>
 
-  <section class="page-hero" style="background:linear-gradient(135deg,#1a237e,#0d47a1)">
+    <main>
+
     <div class="page-hero-content">
       <h1>🏆 Leaderboard</h1>
       <p>Top quality inspectors — can you make the list?</p>
@@ -55,7 +66,9 @@
     </div>
   </section>
 
-  <footer class="footer">
+  </main>
+
+  <footer class="footer" role="contentinfo">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -68,7 +81,7 @@
           </div>
         </div>
         <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="products.html">Products</a></li><li><a href="recipes.html">Recipes</a></li></ul></div>
-        <div class="footer-links"><h4>More</h4><ul><li><a href="game.html">Play Game</a></li><li><a href="leaderboard.html">Leaderboard</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-links"><h4>More</h4><ul><li><a href="pixel-game.html">Play Game</a></li><li><a href="leaderboard.html">Leaderboard</a></li><li><a href="contact.html">Contact</a></li></ul></div>
         <div class="footer-contact"><h4>Contact</h4><p>📞 +383 39 450552</p><p>📧 info@qumeshtorjavita.com</p><p>📍 Rudina Nr. 91, 31000 / Istog, Kosovë</p></div>
       </div>
       <div class="footer-bottom"><p>&copy; 2026 Qumështorja Vita. All rights reserved.</p></div>
@@ -79,5 +92,6 @@
   <script src="js/ui.js"></script>
   <script src="js/leaderboard.js"></script>
   <script src="js/i18n.js"></script>
+  <script src="js/reveal.js"></script>
 </body>
 </html>
